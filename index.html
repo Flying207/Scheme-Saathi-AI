@@ -4,128 +4,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scheme Saathi AI</title>
+<meta name="theme-color" content="#101d40">
+<title>Scheme Saathi AI | Government Scheme Finder</title>
+
 <style>
 :root {
-  --bg:#f4f7fc; --card:#fff; --text:#14213d;
-  --muted:#68758b; --primary:#2457e6; --border:#e5eaf3;
+ --bg:#f4f7fc;
+ --card:#ffffff;
+ --text:#14213d;
+ --muted:#718096;
+ --primary:#2457e6;
+ --accent:#ff9d35;
+ --border:#e5eaf3;
 }
 body.dark {
-  --bg:#0b1220; --card:#151f32; --text:#f4f7ff;
-  --muted:#aab6ca; --primary:#7c9cff; --border:#29364d;
+ --bg:#0b1220;
+ --card:#151f32;
+ --text:#f4f7ff;
+ --muted:#aab6ca;
+ --primary:#7899ff;
+ --accent:#ffb65c;
+ --border:#29364d;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;transition:.25s}
-header{display:flex;justify-content:space-between;align-items:center;
-padding:18px 6%;background:var(--card);border-bottom:1px solid var(--border)}
-.logo{font-size:21px;font-weight:800;color:var(--primary)}
-nav{display:flex;gap:20px;align-items:center}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;transition:.25s;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 6%;background:var(--card);
+ border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:20px;font-weight:800;color:var(--primary)}
+nav{display:flex;gap:18px;align-items:center}
 nav a{color:var(--muted);text-decoration:none;font-size:14px}
-button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;
-background:var(--primary);color:white;font-weight:600}
-#theme{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-main{max-width:1100px;margin:auto;padding:35px 20px}
-.hero{padding:35px 0 25px}
-.tag{color:var(--primary);font-weight:700;font-size:13px}
-h1{font-size:clamp(32px,6vw,52px);line-height:1.12;margin:14px 0}
-p{color:var(--muted);line-height:1.6}
-.search{display:flex;gap:10px;background:var(--card);padding:10px;
-border:1px solid var(--border);border-radius:16px;max-width:650px}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;
-color:var(--text);padding:10px;font-size:15px}
-.section-title{margin-top:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.card{background:var(--card);padding:20px;border:1px solid var(--border);
-border-radius:18px}
-.card .emoji{font-size:27px}
-.card h3{margin-bottom:7px}
-.card p{font-size:14px}
-.chat{margin-top:28px;background:linear-gradient(120deg,#2049bd,#547af0);
-color:white;padding:24px;border-radius:20px}
-.chat p{color:#e5ebff}
-.chat button{background:white;color:#2049bd}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-@media(max-width:600px){
+button,.btn{
+ cursor:pointer;border:0;border-radius:12px;padding:12px 17px;
+ background:var(--primary);color:white;font-weight:700;
+ text-decoration:none;display:inline-block;
+}
+.theme{background:var(--bg);color:var(--text);
+ border:1px solid var(--border)}
+main{max-width:1120px;margin:auto;padding:25px 20px}
+.hero{
+ padding:48px 28px;border-radius:25px;
+ background:linear-gradient(125deg,#10265a,#285be0);
+ color:white;overflow:hidden;
+}
+.hero .tag{color:#ffd18c;font-size:12px;font-weight:bold}
+.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.12;margin:18px 0}
+.hero p{color:#e2eaff;max-width:650px;line-height:1.7}
+.search{
+ display:flex;gap:10px;padding:9px;background:white;
+ border-radius:15px;max-width:680px;margin-top:25px;
+}
+.search input{
+ flex:1;min-width:0;border:0;outline:0;padding:12px;
+ font-size:15px;color:#14213d;
+}
+.search button{background:#ff9d35;color:#17213b}
+.section{margin-top:38px}
+.section h2{font-size:24px;margin-bottom:8px}
+.sub{color:var(--muted);line-height:1.6}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:16px;margin-top:20px;
+}
+.card{
+ background:var(--card);padding:21px;border-radius:18px;
+ border:1px solid var(--border);transition:.2s;
+}
+.card:hover{transform:translateY(-3px)}
+.emoji{font-size:30px}
+.card h3{margin:13px 0 7px}
+.card p{font-size:14px;color:var(--muted);line-height:1.6}
+.card a{color:var(--primary);font-weight:bold;text-decoration:none}
+.pill{
+ display:inline-block;background:var(--bg);color:var(--muted);
+ border:1px solid var(--border);border-radius:20px;
+ padding:6px 10px;font-size:12px;margin-bottom:8px;
+}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.filters button{background:var(--card);color:var(--text);
+ border:1px solid var(--border)}
+.filters button.active{background:var(--primary);color:white}
+.panel{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:20px;padding:23px;margin-top:22px;
+}
+.assistant{
+ background:linear-gradient(120deg,#2049bd,#547af0);
+ color:white;border-radius:20px;padding:25px;margin-top:35px;
+}
+.assistant p{color:#e4ebff;line-height:1.6}
+.assistant button{background:white;color:#2049bd}
+.notice{
+ background:var(--bg);border:1px solid var(--border);
+ border-radius:14px;padding:15px;font-size:13px;
+ color:var(--muted);line-height:1.6;margin-top:18px;
+}
+.hidden{display:none!important}
+footer{
+ text-align:center;padding:35px 15px;color:var(--muted);
+ font-size:13px;
+}
+@media(max-width:650px){
+ header{padding:14px 4%}
+ nav{gap:8px}
  nav a{display:none}
- header{padding:15px 5%}
- main{padding:25px 16px}
+ main{padding:17px 13px}
+ .hero{padding:32px 20px}
  .search{flex-wrap:wrap}
- .search input{width:100%;flex-basis:100%}
+ .search input{flex-basis:100%}
  .search button{width:100%}
 }
 </style>
 </head>
+
 <body>
 <header>
-  <div class="logo">✦ Scheme Saathi AI</div>
-  <nav>
-    <a href="#explore">Explore</a>
-    <a href="#categories">Categories</a>
-    <button id="theme">☾ Theme</button>
-  </nav>
+ <div class="logo">✦ Scheme Saathi AI</div>
+ <nav>
+  <a href="#categories" data-en="Categories" data-hi="श्रेणियाँ">Categories</a>
+  <a href="#assistant" data-en="Assistant" data-hi="सहायक">Assistant</a>
+  <button class="theme" id="themeBtn">☾</button>
+  <button class="theme" id="langBtn">हिंदी</button>
+ </nav>
 </header>
 
 <main>
 <section class="hero">
-  <span class="tag">YOUR GOVERNMENT BENEFITS COMPANION</span>
-  <h1>Right Scheme.<br>Right Guidance.<br><span style="color:var(--primary)">Better Future.</span></h1>
-  <p>Discover government schemes, understand eligibility and find the guidance you need — all in one place.</p>
-  <div class="search">
-    <input id="search" placeholder="Search schemes, e.g. student, farmer...">
-    <button onclick="searchSchemes()">Find Schemes →</button>
-  </div>
+ <span class="tag">YOUR GOVERNMENT BENEFITS COMPANION</span>
+ <h1 data-en="Right Scheme. Right Guidance. Better Future."
+ data-hi="सही योजना। सही मार्गदर्शन। बेहतर भविष्य।">
+ Right Scheme. Right Guidance. Better Future.
+ </h1>
+ <p data-en="Discover government schemes, understand eligibility requirements and find official application guidance in one place."
+ data-hi="सरकारी योजनाएँ खोजें, पात्रता समझें और आवेदन की आधिकारिक जानकारी एक ही जगह पाएँ।">
+ Discover government schemes, understand eligibility requirements and find official application guidance in one place.
+ </p>
+
+ <div class="search">
+  <input id="searchInput" placeholder="Search: Student, Farmer, Health...">
+  <button id="searchBtn">Find Schemes →</button>
+ </div>
 </section>
 
-<h2 class="section-title" id="categories">Explore by Category</h2>
-<div class="grid" id="explore">
-  <div class="card"><div class="emoji">🎓</div><h3>Education</h3><p>Scholarships and student support.</p></div>
-  <div class="card"><div class="emoji">🌾</div><h3>Agriculture</h3><p>Support and benefits for farmers.</p></div>
-  <div class="card"><div class="emoji">🏥</div><h3>Healthcare</h3><p>Health coverage and assistance.</p></div>
-  <div class="card"><div class="emoji">🏠</div><h3>Housing</h3><p>Housing and basic facilities.</p></div>
-  <div class="card"><div class="emoji">💼</div><h3>Employment</h3><p>Skills, training and job support.</p></div>
-  <div class="card"><div class="emoji">👩</div><h3>Women & Child</h3><p>Support for women and families.</p></div>
+<section class="section" id="categories">
+ <h2 data-en="Explore by Category" data-hi="श्रेणी के अनुसार खोजें">Explore by Category</h2>
+ <p class="sub" data-en="Choose a category to explore relevant government resources."
+ data-hi="संबंधित सरकारी जानकारी पाने के लिए श्रेणी चुनें।">
+ Choose a category to explore relevant government resources.
+ </p>
+
+ <div class="filters" id="filters">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="education">Education</button>
+  <button data-filter="agriculture">Agriculture</button>
+  <button data-filter="health">Healthcare</button>
+  <button data-filter="housing">Housing</button>
+  <button data-filter="employment">Employment</button>
+  <button data-filter="women">Women & Child</button>
+ </div>
+
+ <div class="grid" id="schemeGrid">
+  <article class="card" data-category="education">
+   <div class="emoji">🎓</div>
+   <span class="pill">Education</span>
+   <h3>Education & Scholarships</h3>
+   <p>Explore scholarship and student-support opportunities.</p>
+   <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Official Scholarship Portal ↗</a>
+  </article>
+
+  <article class="card" data-category="agriculture">
+   <div class="emoji">🌾</div>
+   <span class="pill">Agriculture</span>
+   <h3>Farmer Support</h3>
+   <p>Explore government agriculture programmes and services.</p>
+   <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">PM-KISAN Official Portal ↗</a>
+  </article>
+
+  <article class="card" data-category="health">
+   <div class="emoji">🏥</div>
+   <span class="pill">Healthcare</span>
+   <h3>Healthcare Support</h3>
+   <p>Find official health programme information.</p>
+   <a href="https://pmjay.gov.in/" target="_blank" rel="noopener">PM-JAY Official Portal ↗</a>
+  </article>
+
+  <article class="card" data-category="housing">
+   <div class="emoji">🏠</div>
+   <span class="pill">Housing</span>
+   <h3>Housing Assistance</h3>
+   <p>Explore official rural and urban housing information.</p>
+   <a href="https://pmaymis.gov.in/" target="_blank" rel="noopener">PMAY Official Portal ↗</a>
+  </article>
+
+  <article class="card" data-category="employment">
+   <div class="emoji">💼</div>
+   <span class="pill">Employment</span>
+   <h3>Employment & Skills</h3>
+   <p>Explore skill development and employment resources.</p>
+   <a href="https://www.skillindia.gov.in/" target="_blank" rel="noopener">Skill India ↗</a>
+  </article>
+
+  <article class="card" data-category="women">
+   <div class="emoji">👩‍👧</div>
+   <span class="pill">Women & Child</span>
+   <h3>Women & Child Welfare</h3>
+   <p>Find official women and child welfare information.</p>
+   <a href="https://wcd.gov.in/" target="_blank" rel="noopener">Ministry of WCD ↗</a>
+  </article>
+ </div>
+ <p id="noResults" class="notice hidden">No matching category found. Try another keyword.</p>
+</section>
+
+<section class="section">
+ <h2 data-en="All India Scheme Directory" data-hi="अखिल भारतीय योजना निर्देशिका">All India Scheme Directory</h2>
+ <div class="panel">
+  <div class="emoji">🇮🇳</div>
+  <h3>myScheme — Government of India</h3>
+  <p class="sub">Explore government schemes and check their published eligibility information through the official national platform.</p>
+  <a class="btn" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Visit myScheme ↗</a>
+ </div>
+</section>
+
+<section class="section">
+ <h2>Documents & Eligibility</h2>
+ <div class="panel">
+  <h3>📋 Your Preparation Checklist</h3>
+  <p class="sub">Common documents that some schemes may ask for. Requirements vary by scheme.</p>
+  <label><input type="checkbox"> Identity document, if required</label><br><br>
+  <label><input type="checkbox"> Address proof, if required</label><br><br>
+  <label><input type="checkbox"> Income certificate, if required</label><br><br>
+  <label><input type="checkbox"> Education certificate, if required</label><br><br>
+  <label><input type="checkbox"> Bank details, if required</label>
+  <div class="notice">This is a general preparation list, not an official document requirement. Always check the selected scheme's official guidelines. Never share OTPs, passwords or full identity details here.</div>
+ </div>
+</section>
+
+<section class="assistant" id="assistant">
+ <h2>🤖 Scheme Saathi Assistant</h2>
+ <p>Need help finding the right government scheme? Our guided AI assistant is under development.</p>
+ <button onclick="alert('AI assistant is coming in a future version. For now, use the official scheme directory.')">Explore Assistant</button>
+</section>
+
+<div class="notice">
+ <strong>Important:</strong> Scheme Saathi AI is an independent information platform, not a government website. Scheme availability, eligibility and approval are determined by the responsible government department. Verify details on official portals before applying.
 </div>
-
-<section class="chat">
-  <h2>🤖 Meet your Scheme Assistant</h2>
-  <p>Need help understanding a government scheme? Your guided assistant experience is coming soon.</p>
-  <button onclick="alert('AI assistant will be added in a later development step.')">Explore Assistant</button>
-</section>
 </main>
 
-<footer>Scheme Saathi AI · Government scheme discovery made simpler.</footer>
+<footer>
+ <strong>✦ Scheme Saathi AI</strong>
+ <p>Making government scheme information easier to discover.</p>
+ <p>Independent platform · Not affiliated with any government department.</p>
+</footer>
 
 <script>
-document.getElementById("theme").onclick=()=>{
+const themeBtn = document.getElementById("themeBtn");
+const langBtn = document.getElementById("langBtn");
+const searchInput = document.getElementById("searchInput");
+const cards = [...document.querySelectorAll(".card[data-category]")];
+const filterButtons = [...document.querySelectorAll("#filters button")];
+let currentFilter = "all";
+let currentLanguage = "en";
+
+themeBtn.addEventListener("click", () => {
  document.body.classList.toggle("dark");
-};
+ themeBtn.textContent = document.body.classList.contains("dark") ? "☀" : "☾";
+});
 
-function searchSchemes(){
- const value = document.getElementById("search").value.trim().toLowerCase();
- const cards = document.querySelectorAll("#explore .card");
+langBtn.addEventListener("click", () => {
+ currentLanguage = currentLanguage === "en" ? "hi" : "en";
+ document.querySelectorAll("[data-en]").forEach(el => {
+  el.textContent = el.dataset[currentLanguage];
+ });
+ langBtn.textContent = currentLanguage === "en" ? "हिंदी" : "English";
+});
 
- if(!value){
-   alert("Please enter a category or keyword.");
-   return;
- }
-
- let found = 0;
+function applyFilters() {
+ const term = searchInput.value.trim().toLowerCase();
+ let count = 0;
 
  cards.forEach(card => {
-   const content = card.innerText.toLowerCase();
-   const match = content.includes(value);
-   card.style.display = match ? "block" : "none";
-   if(match) found++;
+  const matchesCategory = currentFilter === "all" ||
+    card.dataset.category === currentFilter;
+  const matchesText = !term || card.innerText.toLowerCase().includes(term);
+  const show = matchesCategory && matchesText;
+  card.classList.toggle("hidden", !show);
+  if (show) count++;
  });
 
- document.getElementById("explore").scrollIntoView({behavior:"smooth"});
-
- if(found === 0){
-   alert("No matching category found. Try Education, Agriculture, Healthcare, Housing or Employment.");
- }
+ document.getElementById("noResults").classList.toggle("hidden", count > 0);
 }
 
+document.getElementById("searchBtn").addEventListener("click", applyFilters);
+searchInput.addEventListener("input", applyFilters);
+
+filterButtons.forEach(button => {
+ button.addEventListener("click", () => {
+  filterButtons.forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  currentFilter = button.dataset.filter;
+  applyFilters();
+ });
+});
 </script>
 </body>
 </html>
