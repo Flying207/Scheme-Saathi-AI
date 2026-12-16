@@ -100,11 +100,32 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
 document.getElementById("theme").onclick=()=>{
  document.body.classList.toggle("dark");
 };
+
 function searchSchemes(){
- const value=document.getElementById("search").value.trim();
- if(!value){alert("Please enter what you are looking for.");return;}
- alert("Scheme search will be connected in the next development step.");
+ const value = document.getElementById("search").value.trim().toLowerCase();
+ const cards = document.querySelectorAll("#explore .card");
+
+ if(!value){
+   alert("Please enter a category or keyword.");
+   return;
+ }
+
+ let found = 0;
+
+ cards.forEach(card => {
+   const content = card.innerText.toLowerCase();
+   const match = content.includes(value);
+   card.style.display = match ? "block" : "none";
+   if(match) found++;
+ });
+
+ document.getElementById("explore").scrollIntoView({behavior:"smooth"});
+
+ if(found === 0){
+   alert("No matching category found. Try Education, Agriculture, Healthcare, Housing or Employment.");
+ }
 }
+
 </script>
 </body>
 </html>
