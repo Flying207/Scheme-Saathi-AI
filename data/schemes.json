@@ -1,0 +1,34 @@
+{
+  "project": "Scheme Saathi AI",
+  "version": "1.0",
+  "schemes": [
+    {
+      "id": "nsp",
+      "name": "National Scholarship Portal",
+      "category": "Education",
+      "scope": "National",
+      "officialUrl": "https://scholarships.gov.in/"
+    },
+    {
+      "id": "pm-kisan",
+      "name": "PM-KISAN",
+      "category": "Agriculture",
+      "scope": "National",
+      "officialUrl": "https://pmkisan.gov.in/"
+    },
+    {
+      "id": "pmjay",
+      "name": "Ayushman Bharat PM-JAY",
+      "category": "Health",
+      "scope": "National",
+      "officialUrl": "https://pmjay.gov.in/"
+    },
+    {
+      "id": "myscheme",
+      "name": "MyScheme",
+      "category": "Other",
+      "scope": "National",
+      "officialUrl": "https://www.myscheme.gov.in/"
+    }
+  ]
+}
