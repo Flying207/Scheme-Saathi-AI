@@ -1,349 +1,359 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101d40">
-<title>Scheme Saathi AI | India</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Scheme Saathi AI | Government Scheme Finder</title>
 <style>
-:root{--bg:#f3f6fc;--card:#fff;--text:#17233d;--muted:#718096;--blue:#2859df;--border:#e4e9f2;--orange:#ffad45}
-.dark{--bg:#0c1425;--card:#172239;--text:#f4f7ff;--muted:#adbad0;--blue:#829fff;--border:#2c3a55}
+:root{
+ --bg:#f4f7fc;--card:#fff;--text:#172033;--muted:#64748b;
+ --primary:#315efb;--line:#e5eaf3;--soft:#edf2ff;--shadow:0 8px 28px #1720330c;
+}
+body.dark{
+ --bg:#0c1220;--card:#151e30;--text:#edf2ff;--muted:#a5b1c7;
+ --primary:#83a0ff;--line:#29364d;--soft:#202d49;--shadow:0 8px 28px #0003;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{background:var(--card);border-bottom:1px solid var(--border);padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.logo{font-size:20px;font-weight:800;color:var(--blue)}
-nav{display:flex;gap:8px}
-button,select,input{font:inherit}
-button{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 15px;cursor:pointer;font-weight:600}
-.secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
-main{max-width:1150px;margin:auto;padding:24px 17px}
-.hero{padding:38px 25px;border-radius:24px;background:linear-gradient(125deg,#10234d,#3266e9);color:white}
-.hero h1{font-size:clamp(32px,6vw,52px);margin:14px 0}
-.hero p{line-height:1.6;color:#e2eaff}
-.search{display:flex;gap:8px;background:white;border-radius:13px;padding:7px;margin-top:22px;max-width:700px}
-.search input{flex:1;min-width:0;border:0;outline:0;padding:12px;color:#14213d}
-.section{margin-top:30px}
-.section h2{font-size:23px}
-.muted{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
-.card,.panel{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:19px}
-.card h3{margin:10px 0 6px}
-.card p{font-size:14px;line-height:1.5;color:var(--muted)}
-.emoji{font-size:27px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.filters button{background:var(--card);color:var(--text);border:1px solid var(--border)}
-.filters button.active{background:var(--blue);color:white}
-input,select,textarea{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;width:100%;margin:7px 0 14px}
-label{font-size:14px;font-weight:600}
-a{color:var(--blue);font-weight:600;text-decoration:none}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.result{padding:13px;background:var(--bg);border-radius:12px;margin-top:12px;line-height:1.6}
-.hidden{display:none!important}
-.chatbox{height:220px;overflow:auto;border:1px solid var(--border);padding:12px;border-radius:12px;margin:12px 0}
-.message{padding:10px;background:var(--bg);border-radius:10px;margin:8px 0;line-height:1.5}
-footer{text-align:center;padding:30px;color:var(--muted);font-size:13px}
-small{color:var(--muted)}
-@media(max-width:600px){header{padding:13px 3%}.logo{font-size:16px}main{padding:15px 12px}.hero{padding:27px 18px}.search{flex-wrap:wrap}.search input{flex-basis:100%}.search button{width:100%}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1150px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:20px;color:var(--primary)}
+.brand span{color:var(--text)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--primary);color:white;font-weight:700}
+.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+main{max-width:1150px;margin:auto;padding:22px 18px 60px}
+.hero{padding:34px 25px;border-radius:22px;color:white;background:linear-gradient(120deg,#152d67,#315efb 65%,#7b65ed);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(27px,5vw,43px);margin:0 0 12px}
+.hero p{max-width:680px;line-height:1.6;color:#e5eaff}
+.searchrow{display:flex;gap:8px;margin-top:20px;max-width:720px}
+.searchrow input{flex:1;min-width:0;padding:14px;border:0;border-radius:10px;outline:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat,.panel,.scheme{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:23px;color:var(--primary);margin-bottom:5px}
+.stat span,.muted{color:var(--muted);font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 13px}
+.section-title h2{font-size:21px;margin:0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}
+select,input{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.chip{padding:9px 13px;border-radius:30px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.chip.active{background:var(--primary);color:white;border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.scheme{display:flex;flex-direction:column;gap:10px}
+.scheme h3{font-size:17px;margin:0}
+.scheme p{color:var(--muted);font-size:13px;line-height:1.5;margin:0}
+.tag{font-size:11px;color:var(--primary);background:var(--soft);padding:6px 9px;border-radius:20px;display:inline-block;width:max-content}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.card-actions a,.card-actions button{font-size:12px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--soft);color:var(--text)}
+.card-actions a.primary-link{background:var(--primary);color:white;border-color:var(--primary)}
+.panel{margin-top:18px}
+.panel h2{margin:0 0 12px;font-size:19px}
+.panel p{color:var(--muted);line-height:1.6;font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checkline{display:flex;gap:9px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.checkline input{margin-top:2px}
+textarea{width:100%;min-height:75px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+.notice{font-size:12px;line-height:1.6;color:var(--muted);background:var(--soft);padding:13px;border-radius:10px;margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){
+ .grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+ .stats .stat:last-child{grid-column:1/-1}.filters{grid-template-columns:1fr}
+ .searchrow{flex-direction:column}.nav{padding:12px}.brand{font-size:17px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">✦ Scheme Saathi AI</div>
- <nav>
-  <button class="secondary" id="language">हिंदी</button>
-  <button class="secondary" id="theme">☾</button>
- </nav>
+ <div class="nav">
+  <div class="brand">✦ Scheme <span>Saathi AI</span></div>
+  <div class="nav-actions">
+   <button class="btn secondary" onclick="toggleLanguage()" id="langBtn">हिन्दी</button>
+   <button class="btn secondary" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+ </div>
 </header>
 
 <main>
-<section class="hero">
- <small style="color:#ffcf83">ONE INDIA · ONE SCHEME DISCOVERY PLATFORM</small>
- <h1 id="headline">Find the Right Government Scheme for You.</h1>
- <p id="intro">Explore central and state government scheme resources, understand requirements and find official application guidance.</p>
- <div class="search">
-  <input id="query" placeholder="Search: student, farmer, education...">
-  <button onclick="searchSchemes()">Search →</button>
-  <button onclick="voiceSearch()" class="secondary" style="color:#17233d">🎙</button>
- </div>
-</section>
+ <section class="hero">
+  <h1 id="heroTitle">Find Government Schemes That Matter to You</h1>
+  <p id="heroText">Explore government scheme information, discover official portals and prepare your application checklist — all in one place.</p>
+  <div class="searchrow">
+   <input id="searchInput" placeholder="Search: student, farmer, health, business..." oninput="renderSchemes()">
+   <button class="btn" onclick="renderSchemes()" id="searchBtn">Search</button>
+  </div>
+ </section>
 
-<section class="section">
- <h2>🇮🇳 All India Scheme Finder</h2>
- <p class="muted">Choose your state and the type of support you are looking for.</p>
- <div class="panel">
-  <label>Select your State / UT</label>
-  <select id="state">
-   <option value="">Choose State / UT</option>
-   <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
-   <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
-   <option>Goa</option><option>Gujarat</option><option>Haryana</option>
-   <option>Himachal Pradesh</option><option>Jharkhand</option>
-   <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
-   <option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option>
-   <option>Mizoram</option><option>Nagaland</option><option>Odisha</option>
-   <option>Punjab</option><option>Rajasthan</option><option>Sikkim</option>
-   <option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
-   <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
-   <option>Andaman and Nicobar Islands</option><option>Chandigarh</option>
-   <option>Dadra and Nagar Haveli and Daman and Diu</option>
-   <option>Delhi</option><option>Jammu and Kashmir</option>
-   <option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option>
+ <section class="stats">
+  <div class="stat"><strong>28 + 8</strong><span>States and Union Territories</span></div>
+  <div class="stat"><strong>National</strong><span>Scheme discovery</span></div>
+  <div class="stat"><strong>Free</strong><span>Scheme information access</span></div>
+ </section>
+
+ <div class="section-title">
+  <h2 id="finderTitle">Explore Schemes</h2>
+  <span class="muted">India-wide directory</span>
+ </div>
+
+ <div class="filters">
+  <select id="stateSelect" onchange="renderSchemes()">
+   <option value="All India">All India</option>
   </select>
-  <label>What kind of scheme do you need?</label>
-  <select id="need">
-   <option value="">Choose category</option>
-   <option value="education">Education / Scholarship</option>
-   <option value="agriculture">Agriculture / Farmer</option>
-   <option value="health">Healthcare</option>
-   <option value="housing">Housing</option>
-   <option value="employment">Employment / Skills</option>
-   <option value="women">Women and Child</option>
-   <option value="business">Business / Self Employment</option>
+  <select id="categorySelect" onchange="renderSchemes()">
+   <option value="All">All Categories</option>
+   <option value="Education">Education</option>
+   <option value="Agriculture">Agriculture</option>
+   <option value="Health">Health</option>
+   <option value="Housing">Housing</option>
+   <option value="Employment">Employment</option>
+   <option value="Business">Business</option>
+   <option value="Women">Women & Child</option>
+   <option value="Other">Other</option>
   </select>
-  <button onclick="findMyScheme()">Find My Resources →</button>
-  <div id="finderResult" class="result hidden"></div>
  </div>
-</section>
 
-<section class="section" id="directory">
- <h2>Explore Government Resources</h2>
- <div class="filters" id="filters">
-  <button class="active" data-filter="all">All</button>
-  <button data-filter="education">Education</button>
-  <button data-filter="agriculture">Agriculture</button>
-  <button data-filter="health">Health</button>
-  <button data-filter="housing">Housing</button>
-  <button data-filter="employment">Employment</button>
-  <button data-filter="women">Women & Child</button>
-  <button data-filter="business">Business</button>
+ <div class="categories" id="categoryChips">
+  <button class="chip active" onclick="setCategory('All',this)">All</button>
+  <button class="chip" onclick="setCategory('Education',this)">🎓 Education</button>
+  <button class="chip" onclick="setCategory('Agriculture',this)">🌾 Agriculture</button>
+  <button class="chip" onclick="setCategory('Health',this)">🏥 Health</button>
+  <button class="chip" onclick="setCategory('Housing',this)">🏠 Housing</button>
+  <button class="chip" onclick="setCategory('Employment',this)">💼 Employment</button>
+  <button class="chip" onclick="setCategory('Business',this)">🏢 Business</button>
  </div>
- <div class="grid" id="cards"></div>
- <p id="empty" class="result hidden">No matching resource found. Try another search.</p>
-</section>
 
-<section class="section">
- <h2>🎯 Basic Eligibility Guidance</h2>
- <div class="panel">
-  <p class="muted">Answer these basic questions to get a category-based starting point. This does not confirm eligibility.</p>
-  <label>Age group</label>
-  <select id="age"><option value="">Choose age group</option><option>Under 18</option><option>18–25</option><option>26–40</option><option>41–60</option><option>Above 60</option></select>
-  <label>Your current situation</label>
-  <select id="profile">
-   <option value="">Choose one</option>
-   <option value="education">Student</option><option value="agriculture">Farmer</option>
-   <option value="employment">Looking for employment</option>
-   <option value="business">Want to start a business</option>
-   <option value="women">Looking for women and child support</option>
-   <option value="health">Looking for healthcare support</option>
-   <option value="housing">Looking for housing support</option>
+ <div class="grid" id="schemeGrid"></div>
+
+ <section class="panel">
+  <h2>🧭 State Scheme Discovery</h2>
+  <p>Select a state or Union Territory above. For state-specific schemes, use the official discovery portal below. This site does not claim that every state scheme has already been added or verified.</p>
+  <a class="btn" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Explore schemes on MyScheme ↗</a>
+  <p class="muted">MyScheme is a Government of India scheme discovery portal. Check the scheme page and concerned department for current rules.</p>
+ </section>
+
+ <div class="two">
+  <section class="panel">
+   <h2>📝 My Application Checklist</h2>
+   <div id="checklist"></div>
+   <input id="newTask" placeholder="Add your own checklist item">
+   <button class="btn" style="margin-top:9px" onclick="addTask()">Add item</button>
+  </section>
+
+  <section class="panel">
+   <h2>📌 My Saved Schemes</h2>
+   <div id="savedList" class="muted">No saved schemes yet.</div>
+  </section>
+ </div>
+
+ <section class="panel">
+  <h2>📂 My Application Tracker</h2>
+  <p>Keep a personal note of your application. This tracker is stored only in this browser on this device.</p>
+  <input id="appName" placeholder="Scheme / application name">
+  <select id="appStatus" style="width:100%;margin-top:9px">
+   <option>Planning to apply</option>
+   <option>Documents being prepared</option>
+   <option>Application submitted</option>
+   <option>Waiting for update</option>
+   <option>Completed</option>
   </select>
-  <button onclick="checkEligibility()">Get Guidance</button>
-  <div id="eligibility" class="result hidden"></div>
+  <textarea id="appNote" style="margin-top:9px" placeholder="Your notes (do not enter Aadhaar, OTP, bank details or passwords)"></textarea>
+  <button class="btn" style="margin-top:9px" onclick="saveApplication()">Save tracker note</button>
+  <div id="trackerList" style="margin-top:12px"></div>
+ </section>
+
+ <section class="panel">
+  <h2>🤖 Scheme Saathi Help</h2>
+  <p>This basic helper can point you to official scheme discovery resources. It is not a live AI service and cannot confirm eligibility.</p>
+  <input id="helpInput" placeholder="Example: I am a student looking for scholarships">
+  <button class="btn" style="margin-top:9px" onclick="getHelp()">Get guidance</button>
+  <p id="helpAnswer" aria-live="polite"></p>
+ </section>
+
+ <div class="notice">
+  <strong>Important information:</strong> Scheme Saathi AI is an independent information project, not a government website. This directory is a starter collection of official portals, not a complete verified database of all Indian schemes. Eligibility guidance is not an eligibility decision. Rules, deadlines and benefits may change. Always verify details with the official department before applying. Never share Aadhaar OTP, bank passwords or other sensitive credentials here.
  </div>
-</section>
-
-<section class="section">
- <h2>📋 Document Checklist</h2>
- <div class="panel">
-  <p class="muted">Tick items as you prepare. Actual requirements depend on the scheme.</p>
-  <div id="checklist"></div>
-  <button onclick="saveChecklist()">Save Checklist</button>
-  <span id="checkSaved" class="muted"></span>
- </div>
-</section>
-
-<section class="section">
- <h2>⭐ Saved Resources</h2>
- <div class="panel" id="saved">No saved resources yet.</div>
-</section>
-
-<section class="section">
- <h2>📌 Application Progress Tracker</h2>
- <div class="panel">
-  <label>Application / Scheme name</label>
-  <input id="trackName" placeholder="Enter scheme name">
-  <label>Current status</label>
-  <select id="trackStatus"><option>Planning to apply</option><option>Documents being prepared</option><option>Application submitted</option><option>Awaiting response</option><option>Completed</option></select>
-  <button onclick="addTrack()">Add to My Tracker</button>
-  <div id="tracker" style="margin-top:15px"></div>
-  <small>This is a personal manual tracker. It does not connect to government application systems.</small>
- </div>
-</section>
-
-<section class="section">
- <h2>🤖 Scheme Saathi Assistant</h2>
- <div class="panel">
-  <p class="muted">Ask a basic question about finding government scheme information.</p>
-  <div id="chatbox" class="chatbox"><div class="message">Namaste! I can guide you to official scheme information. Try asking about scholarships, farmers, healthcare or housing.</div></div>
-  <input id="chatInput" placeholder="Type your question...">
-  <button onclick="sendChat()">Send Message</button>
-  <small>Guided demo assistant. Live AI answers are not connected yet.</small>
- </div>
-</section>
-
-<section class="section">
- <h2>🔗 Important Official Portals</h2>
- <div class="grid">
-  <div class="card"><h3>🇮🇳 myScheme</h3><p>Government scheme discovery platform.</p><a target="_blank" href="https://www.myscheme.gov.in/">Open Portal ↗</a></div>
-  <div class="card"><h3>🎓 Scholarships</h3><p>National Scholarship Portal.</p><a target="_blank" href="https://scholarships.gov.in/">Open Portal ↗</a></div>
-  <div class="card"><h3>🌾 PM-KISAN</h3><p>Farmer support information.</p><a target="_blank" href="https://pmkisan.gov.in/">Open Portal ↗</a></div>
-  <div class="card"><h3>🏥 Ayushman Bharat</h3><p>Health programme information.</p><a target="_blank" href="https://pmjay.gov.in/">Open Portal ↗</a></div>
-  <div class="card"><h3>🏠 PMAY</h3><p>Housing scheme information.</p><a target="_blank" href="https://pmaymis.gov.in/">Open Portal ↗</a></div>
-  <div class="card"><h3>💼 Skill India</h3><p>Skill and training resources.</p><a target="_blank" href="https://www.skillindia.gov.in/">Open Portal ↗</a></div>
- </div>
-</section>
-
-<div class="result" style="margin-top:30px">
- <b>Important notice:</b> Scheme Saathi AI is an independent information project, not a government website. This first version provides category-based discovery and links. It does not contain a complete verified database of all Indian schemes. Check current eligibility, deadlines and documents with the responsible department. Never enter OTPs, passwords, bank PINs or full identity numbers here.
-</div>
 </main>
 
-<footer>✦ Scheme Saathi AI · All India Edition · Independent project</footer>
+<footer>Scheme Saathi AI • Independent public information project • Verify every scheme with its official department.</footer>
 
 <script>
-const resources=[
- {id:1,cat:"education",icon:"🎓",name:"Education & Scholarships",desc:"Scholarship and student support resources.",url:"https://scholarships.gov.in/"},
- {id:2,cat:"agriculture",icon:"🌾",name:"PM-KISAN",desc:"Official farmer support information.",url:"https://pmkisan.gov.in/"},
- {id:3,cat:"health",icon:"🏥",name:"Ayushman Bharat PM-JAY",desc:"Government health coverage information.",url:"https://pmjay.gov.in/"},
- {id:4,cat:"housing",icon:"🏠",name:"Pradhan Mantri Awas Yojana",desc:"Official housing programme resources.",url:"https://pmaymis.gov.in/"},
- {id:5,cat:"employment",icon:"💼",name:"Skill India",desc:"Skill development and training resources.",url:"https://www.skillindia.gov.in/"},
- {id:6,cat:"women",icon:"👩‍👧",name:"Women & Child Development",desc:"Women and child welfare information.",url:"https://wcd.gov.in/"},
- {id:7,cat:"business",icon:"🏭",name:"MSME Ministry",desc:"Small business and enterprise resources.",url:"https://msme.gov.in/"},
- {id:8,cat:"education",icon:"📚",name:"AICTE",desc:"Technical education information and resources.",url:"https://www.aicte-india.org/"},
- {id:9,cat:"employment",icon:"🧰",name:"National Career Service",desc:"Employment and career services.",url:"https://www.ncs.gov.in/"}
+const states = [
+"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh",
+"Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka",
+"Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram",
+"Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
+"Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
+"Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu",
+"Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
 ];
-let filter="all";
-let saved=JSON.parse(localStorage.getItem("ss_saved")||"[]");
-let tracker=JSON.parse(localStorage.getItem("ss_tracker")||"[]");
 
-function render(list=resources){
- const root=document.getElementById("cards");
- root.innerHTML="";
- list.forEach(r=>{
-  const el=document.createElement("article");
-  el.className="card";
-  const title=document.createElement("h3");title.textContent=r.name;
-  const icon=document.createElement("div");icon.className="emoji";icon.textContent=r.icon;
-  const desc=document.createElement("p");desc.textContent=r.desc;
-  const link=document.createElement("a");link.href=r.url;link.target="_blank";link.rel="noopener";link.textContent="Official resource ↗";
-  const save=document.createElement("button");save.className="secondary";save.textContent=saved.includes(r.id)?"★ Saved":"☆ Save";
-  save.style.marginLeft="8px";save.style.color="var(--text)";
-  save.onclick=()=>toggleSave(r.id);
-  el.append(icon,title,desc,link,save);root.append(el);
+const schemes = [
+ {id:"nsp",name:"National Scholarship Portal",category:"Education",scope:"All India",
+  desc:"Explore central and participating state scholarship opportunities for eligible students. Check the current scheme notice and application dates.",
+  url:"https://scholarships.gov.in/",source:"National Scholarship Portal"},
+ {id:"pmkisan",name:"PM-KISAN",category:"Agriculture",scope:"All India",
+  desc:"Official portal for information and services related to the PM-KISAN scheme. Check current beneficiary and eligibility rules on the portal.",
+  url:"https://pmkisan.gov.in/",source:"Department of Agriculture"},
+ {id:"pmjay",name:"Ayushman Bharat PM-JAY",category:"Health",scope:"All India",
+  desc:"Official information about the health assurance programme, beneficiary services and participating facilities. Coverage depends on applicable criteria.",
+  url:"https://pmjay.gov.in/",source:"National Health Authority"},
+ {id:"pmay",name:"Pradhan Mantri Awas Yojana – Urban",category:"Housing",scope:"All India",
+  desc:"Official portal for urban housing programme information, guidelines and updates. Verify current application availability and criteria.",
+  url:"https://pmay-urban.gov.in/",source:"Ministry of Housing and Urban Affairs"},
+ {id:"ncs",name:"National Career Service",category:"Employment",scope:"All India",
+  desc:"Government employment and career services portal for job seekers, employers and career-related resources.",
+  url:"https://www.ncs.gov.in/",source:"Ministry of Labour and Employment"},
+ {id:"skillindia",name:"Skill India Digital Hub",category:"Employment",scope:"All India",
+  desc:"Explore skill development, training and related opportunities through the official Skill India platform.",
+  url:"https://www.skillindiadigital.gov.in/",source:"Skill India"},
+ {id:"startup",name:"Startup India",category:"Business",scope:"All India",
+  desc:"Official portal with startup ecosystem information, resources, recognition and programme updates.",
+  url:"https://www.startupindia.gov.in/",source:"DPIIT"},
+ {id:"msme",name:"Udyam Registration",category:"Business",scope:"All India",
+  desc:"Official MSME registration portal. Read the current government instructions and eligibility conditions before proceeding.",
+  url:"https://udyamregistration.gov.in/",source:"Ministry of MSME"},
+ {id:"wcd",name:"Women and Child Development Schemes",category:"Women",scope:"All India",
+  desc:"Find official information and department resources relating to women and child development programmes.",
+  url:"https://wcd.gov.in/",source:"Ministry of Women and Child Development"},
+ {id:"myscheme",name:"MyScheme – Government Scheme Finder",category:"Other",scope:"All India",
+  desc:"Search central and state/UT government schemes by profile and category. Verify details on the linked department website.",
+  url:"https://www.myscheme.gov.in/",source:"Government of India"}
+];
+
+const defaultTasks = [
+ "Read the official scheme guidelines",
+ "Check eligibility and application dates",
+ "Prepare documents listed by the official department",
+ "Apply only through the official portal",
+ "Save the application reference securely"
+];
+
+let saved = JSON.parse(localStorage.getItem("ss_saved") || "[]");
+let tasks = JSON.parse(localStorage.getItem("ss_tasks") || "null") || defaultTasks.map(t=>({text:t,done:false}));
+let tracker = JSON.parse(localStorage.getItem("ss_tracker") || "[]");
+let language = "en";
+
+const stateSelect=document.getElementById("stateSelect");
+states.forEach(s=>{let o=document.createElement("option");o.value=s;o.textContent=s;stateSelect.appendChild(o)});
+
+function renderSchemes(){
+ const q=document.getElementById("searchInput").value.toLowerCase().trim();
+ const cat=document.getElementById("categorySelect").value;
+ const grid=document.getElementById("schemeGrid");
+ const results=schemes.filter(s=>
+  (cat==="All"||s.category===cat) &&
+  (s.name+" "+s.desc+" "+s.category+" "+s.source).toLowerCase().includes(q)
+ );
+ grid.innerHTML="";
+ if(!results.length){
+  grid.innerHTML='<div class="empty">No matching entry in this starter directory. Try another search or use the official MyScheme portal.</div>';
+  return;
+ }
+ results.forEach(s=>{
+  const isSaved=saved.includes(s.id);
+  const card=document.createElement("article");
+  card.className="scheme";
+  card.innerHTML=`
+   <span class="tag">${s.category} • ${s.scope}</span>
+   <h3>${s.name}</h3>
+   <p>${s.desc}</p>
+   <p class="muted">Official source: ${s.source}</p>
+   <div class="card-actions">
+    <a class="primary-link" href="${s.url}" target="_blank" rel="noopener">Official Portal ↗</a>
+    <button onclick="toggleSave('${s.id}')">${isSaved?"★ Saved":"☆ Save"}</button>
+   </div>`;
+  grid.appendChild(card);
  });
- document.getElementById("empty").classList.toggle("hidden",list.length>0);
 }
-function searchSchemes(){
- const q=document.getElementById("query").value.toLowerCase().trim();
- render(resources.filter(r=>(filter==="all"||r.cat===filter)&&(!q||(r.name+" "+r.desc+" "+r.cat).toLowerCase().includes(q))));
-}
-document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");filter=b.dataset.filter;searchSchemes();
-});
-function findMyScheme(){
- const state=document.getElementById("state").value;
- const need=document.getElementById("need").value;
- const out=document.getElementById("finderResult");
- out.classList.remove("hidden");
- if(!state||!need){out.textContent="Please choose both your state and category.";return;}
- const matches=resources.filter(r=>r.cat===need);
- out.innerHTML="";
- const heading=document.createElement("b");heading.textContent="Starting points for "+state+":";
- out.append(heading);
- matches.forEach(r=>{
-  const p=document.createElement("p");p.textContent=r.name+" — ";
-  const a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener";a.textContent="Open official resource";
-  p.append(a);out.append(p);
- });
- const note=document.createElement("small");note.textContent="These are category-based starting points, not a complete list of state schemes or an eligibility decision.";
- out.append(note);
-}
-function checkEligibility(){
- const age=document.getElementById("age").value;
- const profile=document.getElementById("profile").value;
- const out=document.getElementById("eligibility");out.classList.remove("hidden");
- if(!age||!profile){out.textContent="Please select both answers.";return;}
- const matches=resources.filter(r=>r.cat===profile);
- out.innerHTML="";
- const p=document.createElement("p");p.textContent="Based on your selected profile ("+profile+"), these resources may be useful:";
- out.append(p);
- matches.forEach(r=>{const a=document.createElement("p");const link=document.createElement("a");link.href=r.url;link.target="_blank";link.textContent=r.name+" ↗";a.append(link);out.append(a);});
- const note=document.createElement("small");note.textContent="Your age and profile do not establish eligibility. Check each scheme's official rules, age limits, income conditions and other criteria.";
- out.append(note);
+function setCategory(cat,el){
+ document.getElementById("categorySelect").value=cat;
+ document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+ el.classList.add("active");
+ renderSchemes();
 }
 function toggleSave(id){
  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
- localStorage.setItem("ss_saved",JSON.stringify(saved));renderSaved();searchSchemes();
+ localStorage.setItem("ss_saved",JSON.stringify(saved));
+ renderSchemes();renderSaved();
 }
 function renderSaved(){
- const box=document.getElementById("saved");box.innerHTML="";
- const items=resources.filter(r=>saved.includes(r.id));
- if(!items.length){box.textContent="No saved resources yet.";return;}
- items.forEach(r=>{const p=document.createElement("p");const a=document.createElement("a");a.href=r.url;a.target="_blank";a.textContent=r.name+" ↗";p.append(a);box.append(p);});
-}
-const docs=["Identity document, if required","Address proof, if required","Income certificate, if required","Education certificate, if required","Bank details, if required"];
-function renderChecklist(){
- const root=document.getElementById("checklist");root.innerHTML="";
- const checked=JSON.parse(localStorage.getItem("ss_docs")||"[]");
- docs.forEach((d,i)=>{
-  const label=document.createElement("label");label.style.display="block";label.style.margin="12px 0";
-  const input=document.createElement("input");input.type="checkbox";input.style.width="auto";input.checked=checked.includes(i);
-  input.onchange=saveChecklist;label.append(input,document.createTextNode(" "+d));root.append(label);
+ const box=document.getElementById("savedList");
+ if(!saved.length){box.textContent="No saved schemes yet.";return}
+ box.innerHTML="";
+ saved.forEach(id=>{
+  const s=schemes.find(x=>x.id===id);if(!s)return;
+  const row=document.createElement("p");
+  const a=document.createElement("a");a.href=s.url;a.target="_blank";a.rel="noopener";a.textContent=s.name+" ↗";
+  row.appendChild(a);box.appendChild(row);
  });
 }
-function saveChecklist(){
- const vals=[...document.querySelectorAll("#checklist input")].map((x,i)=>x.checked?i:null).filter(x=>x!==null);
- localStorage.setItem("ss_docs",JSON.stringify(vals));document.getElementById("checkSaved").textContent="Saved on this device.";
+function renderTasks(){
+ const box=document.getElementById("checklist");box.innerHTML="";
+ tasks.forEach((t,i)=>{
+  const label=document.createElement("label");label.className="checkline";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;
+  cb.onchange=()=>{tasks[i].done=cb.checked;persistTasks()};
+  const span=document.createElement("span");span.textContent=t.text;
+  label.append(cb,span);box.appendChild(label);
+ });
 }
-function addTrack(){
- const name=document.getElementById("trackName").value.trim();
- if(!name){alert("Enter a scheme or application name.");return;}
- tracker.push({name,status:document.getElementById("trackStatus").value});
+function persistTasks(){localStorage.setItem("ss_tasks",JSON.stringify(tasks));renderTasks()}
+function addTask(){
+ const input=document.getElementById("newTask");const value=input.value.trim();if(!value)return;
+ tasks.push({text:value,done:false});input.value="";persistTasks();
+}
+function saveApplication(){
+ const name=document.getElementById("appName").value.trim();
+ if(!name){alert("Please enter a scheme or application name.");return}
+ tracker.push({name,status:document.getElementById("appStatus").value,note:document.getElementById("appNote").value.trim(),date:new Date().toLocaleDateString()});
  localStorage.setItem("ss_tracker",JSON.stringify(tracker));
- document.getElementById("trackName").value="";renderTracker();
+ document.getElementById("appName").value="";document.getElementById("appNote").value="";
+ renderTracker();
 }
 function renderTracker(){
- const root=document.getElementById("tracker");root.innerHTML="";
+ const box=document.getElementById("trackerList");box.innerHTML="";
+ if(!tracker.length){box.textContent="No tracker notes saved.";return}
  tracker.forEach((t,i)=>{
-  const p=document.createElement("div");p.className="result";
-  p.textContent=t.name+" — "+t.status+" ";
-  const b=document.createElement("button");b.textContent="Remove";b.className="secondary";b.style.color="var(--text)";
-  b.onclick=()=>{tracker.splice(i,1);localStorage.setItem("ss_tracker",JSON.stringify(tracker));renderTracker();};
-  p.append(b);root.append(p);
+  const item=document.createElement("div");item.className="checkline";
+  const content=document.createElement("div");
+  const strong=document.createElement("strong");strong.textContent=t.name;
+  const p=document.createElement("p");p.className="muted";p.textContent=t.status+" • "+t.date+(t.note?" • "+t.note:"");
+  const del=document.createElement("button");del.className="btn secondary";del.textContent="Delete";
+  del.onclick=()=>{tracker.splice(i,1);localStorage.setItem("ss_tracker",JSON.stringify(tracker));renderTracker()};
+  content.append(strong,p);item.append(content,del);box.appendChild(item);
  });
 }
-function sendChat(){
- const input=document.getElementById("chatInput");const q=input.value.trim().toLowerCase();
- if(!q)return;
- const box=document.getElementById("chatbox");
- const user=document.createElement("div");user.className="message";user.textContent="You: "+input.value;box.append(user);
- let answer="I can help you find official scheme resources. Try asking about education, farmers, healthcare, housing, employment or business.";
- if(q.includes("student")||q.includes("education")||q.includes("scholar"))answer="For student and scholarship information, visit the National Scholarship Portal: scholarships.gov.in. Check the current scheme rules and deadlines.";
- else if(q.includes("farmer")||q.includes("agriculture"))answer="For farmer scheme information, visit pmkisan.gov.in and check the official eligibility guidance.";
- else if(q.includes("health"))answer="For health programme information, visit pmjay.gov.in.";
- else if(q.includes("house")||q.includes("housing"))answer="For housing programme information, visit pmaymis.gov.in.";
- else if(q.includes("job")||q.includes("employment")||q.includes("skill"))answer="For employment and skill resources, visit ncs.gov.in and skillindia.gov.in.";
- else if(q.includes("business"))answer="For MSME and business information, visit msme.gov.in.";
- const bot=document.createElement("div");bot.className="message";bot.textContent="Scheme Saathi: "+answer;box.append(bot);box.scrollTop=box.scrollHeight;input.value="";
+function getHelp(){
+ const q=document.getElementById("helpInput").value.toLowerCase();
+ let msg="Start with MyScheme to discover relevant central and state schemes. Read the official department guidelines before applying.";
+ if(q.includes("student")||q.includes("scholar"))msg="For scholarships, visit the National Scholarship Portal and check your state education department's official website. Deadlines and eligibility vary by scheme.";
+ else if(q.includes("farmer")||q.includes("agri"))msg="For farmer-related information, visit the PM-KISAN portal and your state agriculture department's official website.";
+ else if(q.includes("health"))msg="For health scheme information, visit the official PM-JAY portal and check the current beneficiary criteria.";
+ else if(q.includes("job")||q.includes("employment"))msg="Explore National Career Service and Skill India Digital Hub for official career and training resources.";
+ else if(q.includes("business")||q.includes("startup"))msg="Explore Startup India and the official Udyam Registration portal. Check current government conditions before proceeding.";
+ document.getElementById("helpAnswer").textContent=msg;
 }
-function voiceSearch(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert("Voice search is not supported in this browser. Please type your search.");return;}
- const rec=new SR();rec.lang="en-IN";rec.onresult=e=>{document.getElementById("query").value=e.results[0][0].transcript;searchSchemes();};rec.start();
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("ss_theme",document.body.classList.contains("dark")?"dark":"light");
+ document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
 }
-document.getElementById("theme").onclick=()=>{document.body.classList.toggle("dark");localStorage.setItem("ss_dark",document.body.classList.contains("dark"));};
-if(localStorage.getItem("ss_dark")==="true")document.body.classList.add("dark");
-document.getElementById("language").onclick=()=>{
- const hindi=document.documentElement.lang!=="hi";
- document.documentElement.lang=hindi?"hi":"en";
- document.getElementById("headline").textContent=hindi?"अपने लिए सही सरकारी योजना खोजें।":"Find the Right Government Scheme for You.";
- document.getElementById("intro").textContent=hindi?"सरकारी योजनाओं की जानकारी और आधिकारिक आवेदन मार्गदर्शन पाएँ।":"Explore central and state government scheme resources, understand requirements and find official application guidance.";
- document.getElementById("language").textContent=hindi?"English":"हिंदी";
-};
-document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchSchemes();});
-render();renderSaved();renderChecklist();renderTracker();
+function toggleLanguage(){
+ language=language==="en"?"hi":"en";
+ document.getElementById("langBtn").textContent=language==="en"?"हिन्दी":"English";
+ document.getElementById("heroTitle").textContent=language==="en"?"Find Government Schemes That Matter to You":"अपने लिए सरकारी योजनाएँ खोजें";
+ document.getElementById("heroText").textContent=language==="en"?"Explore government scheme information, discover official portals and prepare your application checklist — all in one place.":"सरकारी योजनाओं की जानकारी पाएँ, आधिकारिक पोर्टल खोजें और आवेदन की तैयारी करें।";
+ document.getElementById("searchInput").placeholder=language==="en"?"Search: student, farmer, health, business...":"खोजें: विद्यार्थी, किसान, स्वास्थ्य, व्यवसाय...";
+ document.getElementById("searchBtn").textContent=language==="en"?"Search":"खोजें";
+ document.getElementById("finderTitle").textContent=language==="en"?"Explore Schemes":"योजनाएँ खोजें";
+}
+if(localStorage.getItem("ss_theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀️"}
+renderSchemes();renderSaved();renderTasks();renderTracker();
 </script>
 </body>
 </html>
