@@ -245,6 +245,38 @@ footer{
  </div>
 </section>
 
+<section class="section" id="eligibility">
+  <h2>🎯 Smart Scheme Finder</h2>
+  <p class="sub">Tell us what you are looking for. We will guide you to relevant official scheme resources.</p>
+
+  <div class="panel">
+    <label>Your state</label>
+    <select id="state" style="width:100%;padding:12px;margin:10px 0 18px;border-radius:10px">
+      <option value="">Select state</option>
+      <option>Bihar</option>
+      <option>Uttar Pradesh</option>
+      <option>Jharkhand</option>
+      <option>Delhi</option>
+      <option>Maharashtra</option>
+      <option>Other</option>
+    </select>
+
+    <label>What are you looking for?</label>
+    <select id="need" style="width:100%;padding:12px;margin:10px 0 18px;border-radius:10px">
+      <option value="">Select your need</option>
+      <option value="education">Education / Scholarship</option>
+      <option value="agriculture">Farmer support</option>
+      <option value="health">Healthcare</option>
+      <option value="housing">Housing</option>
+      <option value="employment">Employment / Skills</option>
+      <option value="women">Women & Child welfare</option>
+    </select>
+
+    <button onclick="findMyScheme()">Find Relevant Resources →</button>
+    <div id="eligibilityResult" class="notice hidden"></div>
+  </div>
+</section>
+
 <section class="assistant" id="assistant">
  <h2>🤖 Scheme Saathi Assistant</h2>
  <p>Need help finding the right government scheme? Our guided AI assistant is under development.</p>
@@ -327,6 +359,38 @@ filterButtons.forEach(button => {
   applyFilters();
  });
 });
+ 
+function findMyScheme() {
+ const state = document.getElementById("state").value;
+ const need = document.getElementById("need").value;
+ const result = document.getElementById("eligibilityResult");
+
+ if (!state || !need) {
+   result.classList.remove("hidden");
+   result.innerHTML = "Please select your state and your requirement.";
+   return;
+ }
+
+ const links = {
+   education: ["Education & Scholarships", "https://scholarships.gov.in/"],
+   agriculture: ["Farmer Support", "https://pmkisan.gov.in/"],
+   health: ["Healthcare", "https://pmjay.gov.in/"],
+   housing: ["Housing", "https://pmaymis.gov.in/"],
+   employment: ["Employment & Skills", "https://www.skillindia.gov.in/"],
+   women: ["Women & Child Welfare", "https://wcd.gov.in/"]
+ };
+
+ const item = links[need];
+
+ result.classList.remove("hidden");
+ result.innerHTML =
+   "<h3>Relevant resource found!</h3>" +
+   "<p>Selected state: " + state + "</p>" +
+   "<p>Category: " + item[0] + "</p>" +
+   "<p>Check scheme details and eligibility on the official portal.</p>" +
+   '<a href="' + item[1] + '" target="_blank" rel="noopener">Visit Official Portal ↗</a>' +
+   "<p><small>This is a category-based suggestion, not an eligibility confirmation.</small></p>";
+}
 </script>
 </body>
 </html>
