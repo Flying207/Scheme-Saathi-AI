@@ -286,18 +286,34 @@ langBtn.addEventListener("click", () => {
 
 function applyFilters() {
  const term = searchInput.value.trim().toLowerCase();
+
+ const stopWords = ["my", "i", "want", "need", "find", "show", "me", "scheme", "for", "the"];
+ const keywords = term.split(/\s+/).filter(word =>
+   word.length > 1 && !stopWords.includes(word)
+ );
+
  let count = 0;
 
  cards.forEach(card => {
-  const matchesCategory = currentFilter === "all" ||
-    card.dataset.category === currentFilter;
-  const matchesText = !term || card.innerText.toLowerCase().includes(term);
-  const show = matchesCategory && matchesText;
-  card.classList.toggle("hidden", !show);
-  if (show) count++;
+   const content = card.innerText.toLowerCase();
+
+   const matchesCategory =
+     currentFilter === "all" ||
+     card.dataset.category === currentFilter;
+
+   const matchesText =
+     keywords.length === 0 ||
+     keywords.some(word => content.includes(word));
+
+   const show = matchesCategory && matchesText;
+
+   card.classList.toggle("hidden", !show);
+
+   if (show) count++;
  });
 
- document.getElementById("noResults").classList.toggle("hidden", count > 0);
+ document.getElementById("noResults")
+   .classList.toggle("hidden", count > 0);
 }
 
 document.getElementById("searchBtn").addEventListener("click", applyFilters);
