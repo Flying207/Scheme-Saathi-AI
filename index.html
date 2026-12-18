@@ -1,262 +1,363 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Scheme Saathi AI | Government Scheme Discovery</title>
+<title>Scheme Saathi AI</title>
 <style>
 :root{--bg:#f4f7fc;--surface:#fff;--text:#172033;--muted:#64748b;--line:#e3e9f2;--brand:#315efb;--soft:#edf2ff;--green:#15803d;--greenbg:#dcfce7;--red:#b91c1c;--redbg:#fee2e2;--amber:#92400e;--amberbg:#fef3c7}
 body.dark{--bg:#0b1220;--surface:#141e30;--text:#edf2ff;--muted:#a8b4c9;--line:#29364c;--brand:#86a0ff;--soft:#202d49;--green:#4ade80;--greenbg:#123b2a;--red:#f87171;--redbg:#451d27;--amber:#fbbf24;--amberbg:#453515}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-nav,main{max-width:1120px;margin:auto}nav{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:20px;font-weight:850;color:var(--brand)}main{padding:22px 17px 50px}
-button,input,select{font:inherit}button{cursor:pointer}.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--brand);color:white;font-weight:700;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:7px}
-.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
-.hero{border-radius:22px;padding:30px 22px;background:linear-gradient(120deg,#142b62,#315efb,#7160e8);color:white}
-.hero h1{font-size:clamp(28px,5vw,43px);margin:0 0 10px}.hero p{max-width:700px;line-height:1.6;color:#e8edff;margin:0}
-.search{display:flex;gap:9px;margin-top:20px}.search input{background:#fff;color:#172033;border:0}
-input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--surface);color:var(--text)}
-.statusbox{padding:12px 14px;border-radius:11px;background:var(--soft);margin:15px 0;color:var(--muted);font-size:13px}
-.section{margin-top:26px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h2{font-size:21px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.55}
-.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin:14px 0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial, sans-serif}
+header{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+nav,main{max-width:1120px;margin:auto}
+nav{padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:bold;color:var(--brand)}
+.actions{display:flex;gap:7px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--brand);color:white;font-weight:bold}
+.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+main{padding:20px 16px 45px}
+.hero{border-radius:20px;padding:28px 20px;background:linear-gradient(120deg,#142b62,#315efb,#7160e8);color:white}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 10px}
+.hero p{line-height:1.6;color:#e8edff}
+.search{display:flex;gap:8px;margin-top:18px}
+.search input{background:white;color:#172033;border:0}
+input,select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);color:var(--text)}
+.statusbox{padding:12px;background:var(--soft);border-radius:10px;margin:15px 0;color:var(--muted);font-size:13px}
+.section{margin-top:26px}
+h2{font-size:21px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px;line-height:1.55}
+.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin:15px 0}
+.legend,.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.status{font-size:11px;font-weight:bold;border-radius:20px;padding:6px 9px}
+.active{color:var(--green);background:var(--greenbg)}
+.inactive{color:var(--red);background:var(--redbg)}
+.unknown{color:var(--amber);background:var(--amberbg)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.card{display:flex;flex-direction:column;gap:10px;min-height:190px}.card h3{font-size:17px;line-height:1.35;margin:0}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
-.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:var(--soft);color:var(--brand)}
-.status{font-size:11px;font-weight:750;border-radius:20px;padding:5px 9px;display:inline-flex;align-items:center;gap:6px}
-.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.status.active{color:var(--green);background:var(--greenbg)}.status.inactive{color:var(--red);background:var(--redbg)}.status.unknown{color:var(--amber);background:var(--amberbg)}
-.cardfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.cardfoot a,.cardfoot button{font-size:12px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--text);text-decoration:none}
-.cardfoot a.primary{background:var(--brand);color:white;border-color:var(--brand)}
-.seeall{display:none;width:100%;margin-top:14px}.note{text-align:center;margin-top:10px}
-.empty{grid-column:1/-1;text-align:center;padding:28px 15px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
-.panel{margin-top:18px}.panel h2{margin-bottom:8px}.panel a{margin-top:10px}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.legend .status{font-size:11px}
+.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px}
+.card{display:flex;flex-direction:column;gap:10px;min-height:180px}
+.card h3{font-size:17px;margin:0}
+.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:var(--soft);color:var(--brand)}
+.cardfoot{margin-top:auto;padding-top:8px}
+.cardfoot a{display:inline-block;padding:9px 12px;background:var(--brand);color:white;text-decoration:none;border-radius:9px;font-size:12px}
+.seeall{display:none;width:100%;margin-top:15px}
+.note{text-align:center;margin-top:10px}
+.empty{grid-column:1/-1;text-align:center;padding:25px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.panel{margin-top:18px}
+.panel a{display:inline-block;margin-top:10px;text-decoration:none}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters select:first-child{grid-column:1/-1}}
-@media(max-width:520px){.grid,.filters{grid-template-columns:1fr}.filters select:first-child{grid-column:auto}.search{flex-direction:column}.hero{padding:25px 18px}}
+@media(max-width:520px){.grid,.filters{grid-template-columns:1fr}.filters select:first-child{grid-column:auto}.search{flex-direction:column}.hero{padding:23px 17px}.logo{font-size:16px}.actions button{padding:9px;font-size:12px}}
 </style>
 </head>
 <body>
- <header>
+<header>
 <nav>
-  <div class="logo">✦ Scheme Saathi AI</div>
-  <div style="display:flex;gap:8px">
-    <button class="btn secondary" id="langBtn" type="button">हिंदी</button>
-    <button class="btn secondary" id="themeBtn" type="button">🌙 Theme</button>
-  </div>
+<div class="logo">✦ Scheme Saathi AI</div>
+<div class="actions">
+<button class="btn secondary" id="langBtn">हिंदी</button>
+<button class="btn secondary" id="themeBtn">🌙 Theme</button>
+</div>
 </nav>
 </header>
+
 <main>
 <section class="hero">
-<h1>Find Government Schemes for You</h1>
-<p>Explore Central and State/UT government scheme information. Check the status, read official details and verify eligibility before applying.</p>
-<div class="search"><input id="searchInput" type="search" placeholder="Search by scheme, benefit or category"><button class="btn" id="searchBtn">Search</button></div>
+<h1 id="heroTitle">Find Government Schemes for You</h1>
+<p id="heroIntro">Explore Central and State/UT government schemes. Check official details and eligibility before applying.</p>
+<div class="search">
+<input id="searchInput" placeholder="Search by scheme, benefit or category">
+<button class="btn" id="searchBtn">Search</button>
+</div>
 </section>
-<div class="statusbox" id="connectionStatus" role="status">Connecting to scheme database…</div>
+
+<div class="statusbox" id="connectionStatus">Connecting to database...</div>
 
 <section class="section">
-<div class="sectionhead"><div><h2 id="listHeading">Top 10 All India Schemes</h2><div class="muted" id="resultCount">Loading records…</div></div></div>
+<h2 id="listHeading">Top 10 All India Schemes</h2>
+<div class="muted" id="resultCount">Loading...</div>
+
 <div class="filters">
-<select id="stateSelect" aria-label="Choose state or union territory"><option value="ALL">All India</option></select>
-<select id="categorySelect" aria-label="Filter by category"><option value="ALL">All categories</option></select>
-<select id="statusSelect" aria-label="Filter by status"><option value="ALL">All statuses</option><option value="Active">Active</option><option value="Not Active">Not Active</option><option value="Unknown">Not verified</option></select>
+<select id="stateSelect"><option value="ALL">All India</option></select>
+<select id="categorySelect"><option value="ALL">All categories</option></select>
+<select id="statusSelect">
+<option value="ALL">All statuses</option>
+<option value="Active">Active</option>
+<option value="Not Active">Not Active</option>
+<option value="Unknown">Not verified</option>
+</select>
 </div>
-<div class="legend"><span class="status active">Active</span><span class="status inactive">Not Active</span><span class="status unknown">Not verified</span></div>
-<div class="grid" id="schemeGrid"><div class="empty">Loading schemes…</div></div>
+
+<div class="legend">
+<span class="status active" id="legendActive">Active</span>
+<span class="status inactive" id="legendInactive">Not Active</span>
+<span class="status unknown" id="legendUnknown">Not verified</span>
+</div>
+
+<div class="grid" id="schemeGrid">
+<div class="empty">Loading schemes...</div>
+</div>
+
 <button class="btn secondary seeall" id="seeAllBtn">See All Schemes</button>
 <div class="muted note" id="showingNote"></div>
 </section>
 
 <section class="panel section">
-<h2>🇮🇳 Explore Official Government Schemes</h2>
-<p class="muted">Use the official Government of India scheme directory to explore additional Central and State/UT schemes. Our own directory only displays records imported and checked for this project.</p>
-<a class="btn" href="https://www.myscheme.gov.in/search" target="_blank" rel="noopener">Explore All Government Schemes ↗</a>
+<h2 id="directoryTitle">🇮🇳 Explore Official Government Schemes</h2>
+<p class="muted" id="directoryText">Explore additional Central and State/UT schemes through the official government directory.</p>
+<a class="btn" href="https://www.myscheme.gov.in/search" target="_blank" rel="noopener" id="directoryLink">Explore All Government Schemes ↗</a>
 </section>
 
 <section class="panel section">
-<h2>About Scheme Saathi AI</h2>
-<p class="muted">Scheme Saathi AI is an independent project and is not a government website. Status labels are based on the data and verification date supplied in this project's database. “Not verified” means the current status has not been confirmed; it does not mean the scheme is closed. Always check the concerned department's official portal for current eligibility, application dates and benefits. Never enter Aadhaar OTPs, bank passwords or other sensitive credentials here.</p>
+<h2 id="aboutTitle">About Scheme Saathi AI</h2>
+<p class="muted" id="aboutText">Scheme Saathi AI is an independent project, not a government website. Always verify eligibility and application details on official government portals. Never enter Aadhaar OTPs or bank passwords here.</p>
 </section>
 </main>
-<footer>Scheme Saathi AI • Independent scheme discovery prototype</footer>
-<script>
-const API_BASE="https://scheme-saathi-ai.onrender.com";
-const SCHEMES_URL=API_BASE+"/api/schemes";
-const STATES_URL=API_BASE+"/api/states";
-let allSchemes=[],allStates=[],showAll=false;
-const $=id=>document.getElementById(id);
-function norm(v){return String(v??"").trim().toLowerCase();}
-function stateCodeOf(s){return String(s.stateCode??s.state_code??s.state??"").trim().toUpperCase();}
-function scopeOf(s){return norm(s.scope??s.type??"");}
-function statusOf(s){
- const v=norm(s.status??s.activityStatus??s.activity_status??"");
- if(["active","open","ongoing","currently active"].includes(v))return "Active";
- if(["not active","inactive","closed","discontinued","ended","expired"].includes(v))return "Not Active";
- return "Unknown";
-}
-function isCentral(s){return ["central","national","all india","india"].includes(scopeOf(s))||s.isCentral===true||s.is_central===true;}
-function stateMatches(s,code){return stateCodeOf(s)===code;}
-function applicable(s,code){return code==="ALL"||isCentral(s)||stateMatches(s,code);}
-function safeHttps(raw){try{const u=new URL(raw);return u.protocol==="https:"?u.href:null}catch{return null}}
-function stateName(code){const found=allStates.find(x=>String(x.code??x.stateCode??x.state_code??"").toUpperCase()===code);return found?.name??found?.state??code;}
-function populateStates(){
- allStates.forEach(st=>{
-  const code=String(st.code??st.stateCode??st.state_code??"").toUpperCase();
-  const name=st.name??st.state??"";
-  if(!code||!name)return;
-  const opt=document.createElement("option");opt.value=code;opt.textContent=name;$("stateSelect").appendChild(opt);
- });
-}
-function populateCategories(){
- const cats=[...new Set(allSchemes.map(s=>s.category).filter(Boolean))].sort();
- cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("categorySelect").appendChild(o);});
-}
-function filteredRecords(){
- const code=$("stateSelect").value,cat=$("categorySelect").value,status=$("statusSelect").value,q=norm($("searchInput").value);
- return allSchemes.filter(s=>{
-  if(!applicable(s,code))return false;
-  if(cat!=="ALL"&&s.category!==cat)return false;
-  if(status!=="ALL"&&statusOf(s)!==status)return false;
-  const hay=[s.name,s.title,s.category,s.description,s.scope,s.stateName].join(" ").toLowerCase();
-  return !q||hay.includes(q);
- }).sort((a,b)=>{
-  const order={"Active":0,"Unknown":1,"Not Active":2};
-  return order[statusOf(a)]-order[statusOf(b)]||String(a.name??a.title??"").localeCompare(String(b.name??b.title??""));
- });
-}
-function createCard(s){
- const card=document.createElement("article");card.className="card";
- const meta=document.createElement("div");meta.className="meta";
- const st=statusOf(s),status=document.createElement("span");status.className="status "+(st==="Active"?"active":st==="Not Active"?"inactive":"unknown");status.textContent=st==="Unknown"?"Not verified":st;meta.appendChild(status);
- const scope=document.createElement("span");scope.className="tag";scope.textContent=isCentral(s)?"Central":(s.scope||"State");meta.appendChild(scope);
- if(s.category){const c=document.createElement("span");c.className="tag";c.textContent=s.category;meta.appendChild(c);}
- const title=document.createElement("h3");title.textContent=s.name??s.title??"Unnamed scheme";
- const desc=document.createElement("p");desc.textContent=s.description||"Open the official portal to check scheme details and eligibility.";
- card.append(meta,title,desc);
- if(s.lastVerified||s.last_verified){const v=document.createElement("div");v.className="muted";v.textContent="Last verified: "+(s.lastVerified??s.last_verified);card.appendChild(v);}
- const foot=document.createElement("div");foot.className="cardfoot";
- const url=safeHttps(s.officialUrl??s.official_url??s.url);
- if(url){const a=document.createElement("a");a.className="primary";a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Official Details ↗";foot.appendChild(a);}
- card.appendChild(foot);return card;
-}
-function render(){
- const records=filteredRecords(),code=$("stateSelect").value,limit=code==="ALL"?10:5;
- const grid=$("schemeGrid");grid.replaceChildren();
- const t=translations[currentLang];
-$("listHeading").textContent=code==="ALL"?t.topAll:(currentLang==="hi"?stateName(code)+" "+t.topState: t.topState+stateName(code));
- $("resultCount").textContent=records.length+" matching database records";
- const visible=showAll?records:records.slice(0,limit);
- if(!visible.length){const e=document.createElement("div");e.className="empty";e.textContent="No matching scheme records in this project's database yet. Explore the official directory below. Unverified records are not labelled Active or Not Active.";grid.appendChild(e);}
- else visible.forEach(s=>grid.appendChild(createCard(s)));
- const btn=$("seeAllBtn");btn.style.display=records.length>limit?"inline-flex":"none";btn.textContent=showAll?"Show Top "+limit:"See All Schemes ("+records.length+")";
- $("showingNote").textContent=records.length>limit?(showAll?"Showing all matching records.":"Showing "+visible.length+" of "+records.length+" matching records."):"";
-}
-async function load(){
- try{
-  const [sr,tr]=await Promise.all([fetch(SCHEMES_URL),fetch(STATES_URL)]);
-  if(!sr.ok||!tr.ok)throw new Error("API request failed");
-  const sd=await sr.json(),td=await tr.json();
-  if(!Array.isArray(sd.schemes)||!Array.isArray(td.states))throw new Error("API data format unexpected");
-  allSchemes=sd.schemes;allStates=td.states;
-  populateStates();populateCategories();
-  $("connectionStatus").textContent="✓ Connected • "+allSchemes.length+" scheme records • "+allStates.length+" State/UT records. This is the project's current database, not the complete national catalogue.";
-  render();
- }catch(err){$("connectionStatus").textContent="Database connection error: "+err.message+". Please refresh or try again later.";$("schemeGrid").innerHTML='<div class="empty">Unable to load the database.</div>';}
-}
-$("stateSelect").addEventListener("change",()=>{showAll=false;render();});
-$("categorySelect").addEventListener("change",()=>{showAll=false;render();});
-$("statusSelect").addEventListener("change",()=>{showAll=false;render();});
-$("searchInput").addEventListener("input",()=>{showAll=false;render();});
-$("searchBtn").addEventListener("click",render);
-$("seeAllBtn").addEventListener("click",()=>{showAll=!showAll;render();});
-$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("ssa_theme",document.body.classList.contains("dark")?"dark":"light");});
-if(localStorage.getItem("ssa_theme")==="dark")document.body.classList.add("dark");
-let currentLang = localStorage.getItem("ssa_lang") || "en";
 
-const translations = {
-  en: {
-    hero: "Find Government Schemes for You",
-    intro: "Explore Central and State/UT government scheme information. Check the status, read official details and verify eligibility before applying.",
-    search: "Search",
-    searchPlaceholder: "Search by scheme, benefit or category",
-    allIndia: "All India",
-    allCategories: "All categories",
-    allStatuses: "All statuses",
-    active: "Active",
-    inactive: "Not Active",
-    unknown: "Not verified",
-    topAll: "Top 10 All India Schemes",
-    topState: "Top 5 Schemes in ",
-    explore: "🇮🇳 Explore Official Government Schemes",
-    exploreText: "Use the official Government of India scheme directory to explore additional Central and State/UT schemes.",
-    exploreButton: "Explore All Government Schemes ↗",
-    about: "About Scheme Saathi AI",
-    official: "Official Details ↗",
-    seeAll: "See All Schemes",
-    allCount: "matching database records"
-  },
-  hi: {
-    hero: "अपने लिए सरकारी योजनाएँ खोजें",
-    intro: "केंद्र और राज्य/केंद्र शासित प्रदेशों की सरकारी योजनाओं की जानकारी पाएँ। आवेदन से पहले पात्रता और आधिकारिक विवरण जाँचें।",
-    search: "खोजें",
-    searchPlaceholder: "योजना, लाभ या श्रेणी से खोजें",
-    allIndia: "पूरा भारत",
-    allCategories: "सभी श्रेणियाँ",
-    allStatuses: "सभी स्थितियाँ",
-    active: "सक्रिय",
-    inactive: "बंद",
-    unknown: "सत्यापित नहीं",
-    topAll: "भारत की टॉप 10 योजनाएँ",
-    topState: "की टॉप 5 योजनाएँ",
-    explore: "🇮🇳 सरकारी योजनाएँ देखें",
-    exploreText: "केंद्र और राज्य की अन्य सरकारी योजनाओं के लिए आधिकारिक सरकारी निर्देशिका देखें।",
-    exploreButton: "सभी सरकारी योजनाएँ देखें ↗",
-    about: "Scheme Saathi AI के बारे में",
-    official: "आधिकारिक जानकारी ↗",
-    seeAll: "सभी योजनाएँ देखें",
-    allCount: "योजनाएँ उपलब्ध"
-  }
+<footer id="footerText">Scheme Saathi AI • Independent project</footer>
+
+<script>
+"use strict";
+
+const API="https://scheme-saathi-ai.onrender.com";
+let allSchemes=[],allStates=[],showAll=false;
+let lang=localStorage.getItem("ssa_lang")||"en";
+const $=id=>document.getElementById(id);
+
+const words={
+en:{
+hero:"Find Government Schemes for You",
+intro:"Explore Central and State/UT government schemes. Check official details and eligibility before applying.",
+search:"Search",placeholder:"Search by scheme, benefit or category",
+india:"All India",categories:"All categories",statuses:"All statuses",
+active:"Active",inactive:"Not Active",unknown:"Not verified",
+topAll:"Top 10 All India Schemes",topState:"Top 5 Schemes in ",
+matching:"matching database records",
+seeAll:"See All Schemes",showTop:"Show Top ",
+official:"Official Details ↗",
+noResults:"No matching schemes found in this project's database.",
+directory:"🇮🇳 Explore Official Government Schemes",
+directoryText:"Explore additional Central and State/UT schemes through the official government directory.",
+directoryButton:"Explore All Government Schemes ↗",
+about:"About Scheme Saathi AI",
+aboutText:"Scheme Saathi AI is an independent project, not a government website. Always verify eligibility and application details on official government portals. Never enter Aadhaar OTPs or bank passwords here.",
+footer:"Scheme Saathi AI • Independent project",
+connecting:"Connecting to database...",
+error:"Database connection error. Please refresh.",
+loading:"Loading schemes...",
+central:"Central",state:"State"
+},
+hi:{
+hero:"अपने लिए सरकारी योजनाएँ खोजें",
+intro:"केंद्र और राज्य की सरकारी योजनाओं की जानकारी पाएँ। आवेदन से पहले पात्रता और आधिकारिक विवरण जाँचें।",
+search:"खोजें",placeholder:"योजना, लाभ या श्रेणी से खोजें",
+india:"पूरा भारत",categories:"सभी श्रेणियाँ",statuses:"सभी स्थितियाँ",
+active:"सक्रिय",inactive:"बंद",unknown:"सत्यापित नहीं",
+topAll:"भारत की टॉप 10 योजनाएँ",topState:"की टॉप 5 योजनाएँ",
+matching:"योजनाएँ उपलब्ध",
+seeAll:"सभी योजनाएँ देखें",showTop:"टॉप ",official:"आधिकारिक जानकारी ↗",
+noResults:"इस डेटाबेस में कोई मिलती-जुलती योजना नहीं मिली।",
+directory:"🇮🇳 सरकारी योजनाएँ देखें",
+directoryText:"केंद्र और राज्य की अन्य योजनाओं के लिए सरकारी निर्देशिका देखें।",
+directoryButton:"सभी सरकारी योजनाएँ देखें ↗",
+about:"Scheme Saathi AI के बारे में",
+aboutText:"Scheme Saathi AI एक स्वतंत्र प्रोजेक्ट है, सरकारी वेबसाइट नहीं। पात्रता और आवेदन की जानकारी आधिकारिक सरकारी पोर्टल पर जाँचें। यहाँ Aadhaar OTP या बैंक पासवर्ड कभी न डालें।",
+footer:"Scheme Saathi AI • स्वतंत्र प्रोजेक्ट",
+connecting:"डेटाबेस से जुड़ रहे हैं...",
+error:"डेटाबेस में समस्या है। Refresh करके कोशिश करें।",
+loading:"योजनाएँ लोड हो रही हैं...",
+central:"केंद्र",state:"राज्य"
+}
 };
 
-function applyLanguage() {
-  const t = translations[currentLang];
-  const hindi = currentLang === "hi";
-
-  document.querySelector(".hero h1").textContent = t.hero;
-  document.querySelector(".hero p").textContent = t.intro;
-  $("searchInput").placeholder = t.searchPlaceholder;
-  $("searchBtn").textContent = t.search;
-
-  $("stateSelect").options[0].textContent = t.allIndia;
-  $("categorySelect").options[0].textContent = t.allCategories;
-  $("statusSelect").options[0].textContent = t.allStatuses;
-
-  $("statusSelect").options[1].textContent = t.active;
-  $("statusSelect").options[2].textContent = t.inactive;
-  $("statusSelect").options[3].textContent = t.unknown;
-
-  document.querySelector(".panel h2").textContent = t.explore;
-  document.querySelector(".panel p").textContent = t.exploreText;
-  document.querySelector(".panel a").textContent = t.exploreButton;
-
-  document.querySelectorAll(".panel h2")[1].textContent = t.about;
-
-  $("langBtn").textContent = hindi ? "English" : "हिंदी";
-  document.documentElement.lang = currentLang;
-
-  render();
+function statusOf(s){
+let v=String(s.status||"").toLowerCase();
+if(["active","open","ongoing"].includes(v))return "Active";
+if(["not active","inactive","closed","discontinued"].includes(v))return "Not Active";
+return "Unknown";
+}
+function isCentral(s){
+return ["central","national","all india","india"].includes(String(s.scope||s.type||"").toLowerCase());
+}
+function stateCode(s){
+return String(s.stateCode??s.state_code??s.state??"").toUpperCase();
+}
+function stateName(code){
+let s=allStates.find(x=>String(x.code??x.stateCode??x.state_code).toUpperCase()===code);
+return s?.name||code;
+}
+function safeURL(url){
+try{let u=new URL(url);return u.protocol==="https:"?u.href:null}catch{return null}
 }
 
-$("langBtn").addEventListener("click", () => {
-  currentLang = currentLang === "en" ? "hi" : "en";
-  localStorage.setItem("ssa_lang", currentLang);
-  applyLanguage();
+function fillStates(){
+let old=$("stateSelect").value||"ALL";
+$("stateSelect").replaceChildren(new Option(words[lang].india,"ALL"));
+allStates.forEach(s=>{
+let code=String(s.code??s.stateCode??s.state_code??"").toUpperCase();
+let name=s.name??s.state;
+if(code&&name)$("stateSelect").add(new Option(name,code));
 });
- load();
+$("stateSelect").value=old;
+}
+function fillCategories(){
+let old=$("categorySelect").value||"ALL";
+$("categorySelect").replaceChildren(new Option(words[lang].categories,"ALL"));
+[...new Set(allSchemes.map(s=>s.category).filter(Boolean))].sort()
+.forEach(c=>$("categorySelect").add(new Option(c,c)));
+$("categorySelect").value=old;
+}
+
+function filtered(){
+let code=$("stateSelect").value;
+let cat=$("categorySelect").value;
+let st=$("statusSelect").value;
+let q=$("searchInput").value.trim().toLowerCase();
+
+return allSchemes.filter(s=>{
+if(code!=="ALL"&&!isCentral(s)&&stateCode(s)!==code)return false;
+if(cat!=="ALL"&&s.category!==cat)return false;
+if(st!=="ALL"&&statusOf(s)!==st)return false;
+let text=[s.name,s.title,s.category,s.description,s.scope].join(" ").toLowerCase();
+return !q||text.includes(q);
+}).sort((a,b)=>{
+let order={"Active":0,"Unknown":1,"Not Active":2};
+return order[statusOf(a)]-order[statusOf(b)];
+});
+}
+
+function makeCard(s){
+let t=words[lang];
+let card=document.createElement("article");
+card.className="card";
+let meta=document.createElement("div");
+meta.className="meta";
+
+let st=statusOf(s);
+let badge=document.createElement("span");
+badge.className="status "+(st==="Active"?"active":st==="Not Active"?"inactive":"unknown");
+badge.textContent=st==="Active"?t.active:st==="Not Active"?t.inactive:t.unknown;
+meta.appendChild(badge);
+
+let scope=document.createElement("span");
+scope.className="tag";
+scope.textContent=isCentral(s)?t.central:t.state;
+meta.appendChild(scope);
+
+if(s.category){
+let c=document.createElement("span");
+c.className="tag";c.textContent=s.category;meta.appendChild(c);
+}
+
+let title=document.createElement("h3");
+title.textContent=s.name||s.title||"Unnamed scheme";
+
+let desc=document.createElement("p");
+desc.textContent=s.description||"Open the official portal for details.";
+
+let foot=document.createElement("div");
+foot.className="cardfoot";
+let url=safeURL(s.officialUrl||s.official_url||s.url);
+if(url){
+let a=document.createElement("a");
+a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+a.textContent=t.official;foot.appendChild(a);
+}
+card.append(meta,title,desc,foot);
+return card;
+}
+
+function render(){
+let t=words[lang];
+let records=filtered();
+let code=$("stateSelect").value;
+let limit=code==="ALL"?10:5;
+let grid=$("schemeGrid");
+grid.replaceChildren();
+
+$("listHeading").textContent=code==="ALL"?t.topAll:
+(lang==="hi"?stateName(code)+" "+t.topState:t.topState+stateName(code));
+
+$("resultCount").textContent=records.length+" "+t.matching;
+let visible=showAll?records:records.slice(0,limit);
+
+if(!visible.length){
+let e=document.createElement("div");
+e.className="empty";e.textContent=t.noResults;grid.appendChild(e);
+}else visible.forEach(s=>grid.appendChild(makeCard(s)));
+
+let btn=$("seeAllBtn");
+btn.style.display=records.length>limit?"block":"none";
+btn.textContent=showAll?t.showTop+limit:t.seeAll+" ("+records.length+")";
+
+$("showingNote").textContent=records.length>limit?
+(showAll?(lang==="hi"?"सभी योजनाएँ दिखाई जा रही हैं।":"Showing all schemes."):
+(lang==="hi"?"दिखाई जा रही हैं ":"Showing ")+visible.length+
+(lang==="hi"?" में से ":" of ")+records.length):"";
+}
+
+function applyLanguage(){
+let t=words[lang];
+document.documentElement.lang=lang;
+$("heroTitle").textContent=t.hero;
+$("heroIntro").textContent=t.intro;
+$("searchInput").placeholder=t.placeholder;
+$("searchBtn").textContent=t.search;
+$("langBtn").textContent=lang==="en"?"हिंदी":"English";
+$("themeBtn").textContent=lang==="en"?"🌙 Theme":"🌙 थीम";
+$("legendActive").textContent=t.active;
+$("legendInactive").textContent=t.inactive;
+$("legendUnknown").textContent=t.unknown;
+$("directoryTitle").textContent=t.directory;
+$("directoryText").textContent=t.directoryText;
+$("directoryLink").textContent=t.directoryButton;
+$("aboutTitle").textContent=t.about;
+$("aboutText").textContent=t.aboutText;
+$("footerText").textContent=t.footer;
+fillStates();fillCategories();
+if(allSchemes.length)render();
+}
+
+async function load(){
+$("connectionStatus").textContent=words[lang].connecting;
+try{
+let [sr,tr]=await Promise.all([fetch(API+"/api/schemes"),fetch(API+"/api/states")]);
+if(!sr.ok||!tr.ok)throw new Error("API error");
+let sd=await sr.json(),td=await tr.json();
+if(!Array.isArray(sd.schemes)||!Array.isArray(td.states))throw new Error("Invalid API data");
+allSchemes=sd.schemes;
+allStates=td.states;
+applyLanguage();
+$("connectionStatus").textContent="✓ Connected • "+allSchemes.length+" schemes • "+allStates.length+" States/UTs";
+render();
+}catch(e){
+$("connectionStatus").textContent=words[lang].error;
+$("schemeGrid").innerHTML='<div class="empty">Unable to load database.</div>';
+}
+}
+
+$("langBtn").addEventListener("click",()=>{
+lang=lang==="en"?"hi":"en";
+localStorage.setItem("ssa_lang",lang);
+applyLanguage();
+});
+$("themeBtn").addEventListener("click",()=>{
+document.body.classList.toggle("dark");
+localStorage.setItem("ssa_theme",document.body.classList.contains("dark")?"dark":"light");
+});
+$("stateSelect").addEventListener("change",()=>{showAll=false;render()});
+$("categorySelect").addEventListener("change",()=>{showAll=false;render()});
+$("statusSelect").addEventListener("change",()=>{showAll=false;render()});
+$("searchInput").addEventListener("input",()=>{showAll=false;render()});
+$("searchBtn").addEventListener("click",render);
+$("seeAllBtn").addEventListener("click",()=>{showAll=!showAll;render()});
+
+if(localStorage.getItem("ssa_theme")==="dark")document.body.classList.add("dark");
+applyLanguage();
+load();
 </script>
 </body>
 </html>
