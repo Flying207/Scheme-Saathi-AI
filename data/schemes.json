@@ -1,6 +1,8 @@
 {
   "project": "Scheme Saathi AI",
-  "version": "1.1",
+  "version": "1.2",
+  "lastChecked": "2026-12-18",
+  "statusNote": "Active means an official government source supports current scheme/programme operation. Not verified means current continuation or application availability could not be confirmed. Portals are marked as directories, not individual schemes.",
   "schemes": [
     {
       "id": "pm-kisan",
@@ -8,9 +10,11 @@
       "category": "Agriculture",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmkisan.gov.in/",
-      "description": "Income support for eligible farmer families."
+      "description": "Income support for eligible farmer families.",
+      "verificationNote": "Official PM-KISAN portal reports recent installment release and farmer services.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmay-urban-2",
@@ -18,9 +22,11 @@
       "category": "Housing",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmay-urban.gov.in/",
-      "description": "Urban housing assistance; check current eligibility and application window."
+      "description": "Housing assistance for eligible urban households under PMAY-U 2.0.",
+      "verificationNote": "PIB reports PMAY-U 2.0 implementation from 1 September 2024 and progress in July 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmay-gramin",
@@ -28,9 +34,11 @@
       "category": "Housing",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmayg.nic.in/",
-      "description": "Rural housing assistance for eligible households."
+      "description": "Rural housing assistance for eligible households.",
+      "verificationNote": "Cabinet continuation for FY 2024-25 to 2028-29; PIB reported 2026 implementation progress.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmjay",
@@ -38,9 +46,11 @@
       "category": "Health",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmjay.gov.in/",
-      "description": "Health coverage for eligible beneficiaries."
+      "description": "Health coverage for eligible beneficiaries.",
+      "verificationNote": "PIB reported nationwide implementation across all 36 States/UTs in July 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmuy",
@@ -48,9 +58,11 @@
       "category": "Energy",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.pmuy.gov.in/",
-      "description": "LPG connection support for eligible households."
+      "description": "LPG connection support for eligible women and households.",
+      "verificationNote": "Official PMUY portal describes ongoing Ujjwala 2.0 connections and additional approved connections.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pm-vishwakarma",
@@ -58,9 +70,11 @@
       "category": "Skill Development",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmvishwakarma.gov.in/",
-      "description": "Support for eligible traditional artisans and craftspeople."
+      "description": "Support for eligible traditional artisans and craftspeople.",
+      "verificationNote": "PIB reported third anniversary and continuing implementation in September 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pm-svanidhi",
@@ -68,9 +82,11 @@
       "category": "Business",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmsvanidhi.mohua.gov.in/",
-      "description": "Working-capital support for eligible street vendors."
+      "description": "Credit and related support for eligible street vendors.",
+      "verificationNote": "Cabinet extended the lending period through 31 March 2030.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "apy",
@@ -78,9 +94,11 @@
       "category": "Pension",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
-      "officialUrl": "https://www.npscra.nsdl.co.in/scheme-details.php",
-      "description": "Pension scheme; check current joining conditions."
+      "status": "Active",
+      "officialUrl": "https://www.pfrda.org.in/en/web/pfrda/schemes/atal-pension-yojana",
+      "description": "Contributory pension scheme for eligible subscribers.",
+      "verificationNote": "PFRDA official APY page describes eligibility, benefits and joining process.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmjjby",
@@ -88,9 +106,11 @@
       "category": "Insurance",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://jansuraksha.gov.in/",
-      "description": "Life insurance scheme; check current terms."
+      "description": "Life insurance scheme; check current terms with participating bank.",
+      "verificationNote": "Official Jan Suraksha portal provides PMJJBY application and claim forms.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmsby",
@@ -98,9 +118,11 @@
       "category": "Insurance",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://jansuraksha.gov.in/",
-      "description": "Accident insurance scheme; check current terms."
+      "description": "Accident insurance scheme; check current terms with participating bank.",
+      "verificationNote": "Official Jan Suraksha portal provides PMSBY application and claim forms.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "sukanya",
@@ -108,9 +130,11 @@
       "category": "Savings",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
-      "officialUrl": "https://www.indiapost.gov.in/",
-      "description": "Small savings scheme for eligible girl children."
+      "status": "Active",
+      "officialUrl": "https://www.indiapost.gov.in/banking-services/savings",
+      "description": "Small savings account for eligible girl children.",
+      "verificationNote": "India Post lists Sukanya Samriddhi Account among its savings schemes.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "mudra",
@@ -118,9 +142,11 @@
       "category": "Business",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.mudra.org.in/",
-      "description": "Loans through lending institutions for eligible micro enterprises."
+      "description": "Loans through lending institutions for eligible micro enterprises.",
+      "verificationNote": "PIB reported PMMY loan availability and scheme details in March 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmfme",
@@ -130,7 +156,9 @@
       "stateCode": "ALL",
       "status": "Not verified",
       "officialUrl": "https://pmfme.mofpi.gov.in/",
-      "description": "Support for eligible micro food-processing enterprises."
+      "description": "Support for eligible micro food-processing enterprises; check portal for latest application availability.",
+      "verificationNote": "Official May 2026 newsletter said the scheme was temporarily extended only until 30 September 2026; current status after that date not confirmed.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmkusum",
@@ -138,9 +166,11 @@
       "category": "Agriculture",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmkusum.mnre.gov.in/",
-      "description": "Support for eligible farmers and solar energy components."
+      "description": "Support for eligible farmers and solar energy components.",
+      "verificationNote": "MNRE portal reports scheme achievements as of 30 September 2026; PIB describes its 2026-27 target.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmmvy",
@@ -148,19 +178,23 @@
       "category": "Women & Child",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmmvy.wcd.gov.in/",
-      "description": "Maternity benefit scheme; check current eligibility."
+      "description": "Maternity benefit scheme for eligible pregnant women and lactating mothers.",
+      "verificationNote": "PIB reported continuing PMMVY implementation and benefits in June 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "poshan",
-      "name": "POSHAN Abhiyaan",
+      "name": "POSHAN Abhiyaan / Mission Saksham Anganwadi and POSHAN 2.0",
       "category": "Women & Child",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://poshanabhiyaan.gov.in/",
-      "description": "Nutrition programme information and services."
+      "description": "Nutrition services and programme information through the POSHAN framework.",
+      "verificationNote": "PIB reported active beneficiaries and Anganwadi coverage under POSHAN 2.0 in late 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "pmgsy",
@@ -168,9 +202,11 @@
       "category": "Infrastructure",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://pmgsy.nic.in/",
-      "description": "Rural road connectivity programme."
+      "description": "Rural road connectivity programme, including PMGSY-IV.",
+      "verificationNote": "PMGSY-IV approved for FY 2024-25 to 2028-29; PIB reported progress in December 2026.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "nsp-portal",
@@ -178,9 +214,11 @@
       "category": "Education",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://scholarships.gov.in/",
-      "description": "Scholarship portal listing; this is a portal, not one individual scheme."
+      "description": "Scholarship discovery and application portal; this is a portal, not one individual scheme.",
+      "verificationNote": "Portal link retained as a directory; individual scholarship deadlines and status must be checked separately.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "myscheme-directory",
@@ -188,9 +226,11 @@
       "category": "Other",
       "scope": "Central",
       "stateCode": "ALL",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.myscheme.gov.in/search",
-      "description": "Government scheme discovery directory; this is a portal, not one individual scheme."
+      "description": "Government scheme discovery directory; this is a portal, not one individual scheme.",
+      "verificationNote": "Portal retained as a directory, not an individual benefit scheme.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "bihar-student-credit-card",
@@ -198,9 +238,11 @@
       "category": "Education",
       "scope": "State",
       "stateCode": "BR",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      "description": "Education loan support; verify current eligibility and application details."
+      "description": "Education loan support for eligible Bihar students pursuing higher education.",
+      "verificationNote": "Bihar 7 Nishchay portal publishes BSCC eligibility/FAQ and current dashboard.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "bihar-self-help-allowance",
@@ -208,9 +250,11 @@
       "category": "Employment",
       "scope": "State",
       "stateCode": "BR",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      "description": "Bihar assistance programme; verify current eligibility."
+      "description": "Allowance programme for eligible unemployed Bihar youth.",
+      "verificationNote": "Official Bihar portal publishes scheme details and a current MNSSBY dashboard.",
+      "lastChecked": "2026-12-18"
     },
     {
       "id": "bihar-kushal-yuva",
@@ -218,9 +262,11 @@
       "category": "Skill Development",
       "scope": "State",
       "stateCode": "BR",
-      "status": "Not verified",
+      "status": "Active",
       "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
-      "description": "Skill training programme; verify current availability."
+      "description": "Skill training programme for eligible Bihar youth.",
+      "verificationNote": "Official Bihar portal lists KYP guidelines and includes KYP in its current dashboard.",
+      "lastChecked": "2026-12-18"
     }
   ]
 }
