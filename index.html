@@ -6,104 +6,44 @@
 <meta name="theme-color" content="#101827">
 <title>Scheme Saathi AI</title>
 <style>
-:root{
---bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#64748b;
---primary:#315efb;--soft:#edf2ff;--line:#e4e9f2;
-}
-body.dark{
---bg:#0c1220;--card:#151e30;--text:#edf2ff;
---muted:#a5b1c7;--primary:#83a0ff;--soft:#202d49;--line:#29364d;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+:root{--bg:#f3f6fc;--card:#fff;--text:#172033;--muted:#64748b;--primary:#315efb;--soft:#edf2ff;--line:#e4e9f2}
+body.dark{--bg:#0c1220;--card:#151e30;--text:#edf2ff;--muted:#a5b1c7;--primary:#83a0ff;--soft:#202d49;--line:#29364d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 nav{max-width:1100px;margin:auto;padding:15px 18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800;color:var(--primary)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
+.logo{font-size:21px;font-weight:800;color:var(--primary)}button,input,select,textarea{font:inherit}button{cursor:pointer}
 .btn{border:0;background:var(--primary);color:white;border-radius:10px;padding:11px 15px;font-weight:bold}
 .secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
-main{max-width:1100px;margin:auto;padding:22px 17px 55px}
-.hero{padding:32px 23px;border-radius:22px;color:white;background:linear-gradient(120deg,#152d67,#315efb,#7765eb)}
-.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}
-.hero p{line-height:1.6;color:#e6ebff}
-.search{display:flex;gap:8px;margin-top:20px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);min-width:0}
-.search input{background:white;color:#172033;border:0}
-.status{padding:12px;border-radius:10px;margin:15px 0;font-size:13px;background:var(--soft);color:var(--text)}
-.section{margin-top:26px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.heading h2{font-size:21px}
-.muted{color:var(--muted);font-size:13px}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:25px;padding:9px 13px}
-.chip.active{background:var(--primary);color:white}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
-.card{display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:17px;margin:0}
-.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
+main{max-width:1100px;margin:auto;padding:22px 17px 55px}.hero{padding:32px 23px;border-radius:22px;color:white;background:linear-gradient(120deg,#152d67,#315efb,#7765eb)}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 12px}.hero p{line-height:1.6;color:#e6ebff}
+.search{display:flex;gap:8px;margin-top:20px}input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);min-width:0}
+.search input{background:white;color:#172033;border:0}.status{padding:12px;border-radius:10px;margin:15px 0;font-size:13px;background:var(--soft);color:var(--text)}
+.section{margin-top:26px}.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.heading h2{font-size:21px}.muted{color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:25px;padding:9px 13px}.chip.active{background:var(--primary);color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
+.card{display:flex;flex-direction:column;gap:10px}.card h3{font-size:17px;margin:0}.card p{font-size:13px;color:var(--muted);line-height:1.5;margin:0}
 .tag{display:inline-block;width:max-content;padding:6px 9px;border-radius:20px;background:var(--soft);color:var(--primary);font-size:11px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
-.actions a,.actions button{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:12px;text-decoration:none}
-.actions a{background:var(--primary);color:white}
-.panel{margin-top:17px}
-.panel h2{font-size:19px;margin-top:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.item label{display:flex;gap:9px;align-items:flex-start}
-.item input[type=checkbox]{width:auto;margin-top:3px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.actions a,.actions button{padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-size:12px;text-decoration:none}.actions a{background:var(--primary);color:white}
+.panel{margin-top:17px}.panel h2{font-size:19px;margin-top:0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.item label{display:flex;gap:9px;align-items:flex-start}.item input[type=checkbox]{width:auto;margin-top:3px}
 .notice{background:var(--soft);color:var(--muted);padding:13px;border-radius:10px;font-size:12px;line-height:1.6;margin-top:18px}
 .empty{grid-column:1/-1;text-align:center;padding:28px;color:var(--muted);border:1px dashed var(--line);border-radius:13px}
+.seeall{display:none;width:100%;margin-top:14px}.countnote{text-align:center;margin-top:10px}
 footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
-@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:540px){.grid,.two,.filters{grid-template-columns:1fr}.search{flex-direction:column}}
+@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){.grid,.two,.filters{grid-template-columns:1fr}.search{flex-direction:column}}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<div class="logo">✦ Scheme Saathi AI</div>
-<button class="btn secondary" onclick="toggleTheme()" id="theme">🌙</button>
-</nav>
-</header>
-
+<header><nav><div class="logo">✦ Scheme Saathi AI</div><button class="btn secondary" onclick="toggleTheme()" id="theme">🌙</button></nav></header>
 <main>
-<section class="hero">
-<h1>Find Government Schemes for You</h1>
-<p>Discover government scheme information, official portals and application resources across India.</p>
-<div class="search">
-<input id="search" placeholder="Search student, farmer, health..." oninput="render()">
-<button class="btn" onclick="render()">Search</button>
-</div>
-</section>
-
+<section class="hero"><h1>Find Government Schemes for You</h1><p>Discover verified government scheme information and official application resources across India.</p>
+<div class="search"><input id="search" placeholder="Search student, farmer, health..." oninput="render()"><button class="btn" onclick="render()">Search</button></div></section>
 <div id="apiStatus" class="status">Connecting to Scheme Database...</div>
-
 <section class="section">
-<div class="heading">
-<h2>Explore Schemes</h2>
-<span class="muted" id="count">Loading...</span>
-</div>
-
-<div class="filters">
-<select id="state" onchange="showState()">
-<option value="All India">All India</option>
-</select>
-<select id="category" onchange="render()">
-<option value="All">All Categories</option>
-<option>Education</option>
-<option>Agriculture</option>
-<option>Health</option>
-<option>Housing</option>
-<option>Employment</option>
-<option>Business</option>
-<option>Women</option>
-<option>Other</option>
-</select>
-</div>
-
+<div class="heading"><h2 id="listTitle">Explore Schemes</h2><span class="muted" id="count">Loading...</span></div>
+<div class="filters"><select id="state" onchange="onStateChange()"><option value="ALL">All India</option></select>
+<select id="category" onchange="render()"><option value="All">All Categories</option><option>Education</option><option>Agriculture</option><option>Health</option><option>Housing</option><option>Employment</option><option>Business</option><option>Women</option><option>Other</option></select></div>
 <div class="chips">
 <button class="chip active" onclick="chooseCategory('All',this)">All</button>
 <button class="chip" onclick="chooseCategory('Education',this)">🎓 Education</button>
@@ -113,286 +53,87 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <button class="chip" onclick="chooseCategory('Employment',this)">💼 Employment</button>
 <button class="chip" onclick="chooseCategory('Business',this)">🏢 Business</button>
 </div>
-
-<div class="grid" id="schemes">
-<div class="empty">Loading schemes from backend...</div>
-</div>
+<div class="grid" id="schemes"><div class="empty">Loading schemes...</div></div>
+<button id="seeAll" class="btn secondary seeall" onclick="toggleAll()">See All Active Schemes</button>
+<div id="listNote" class="muted countnote"></div>
 </section>
-
-<section class="panel">
-<h2>🇮🇳 State Scheme Discovery</h2>
-<p class="muted" id="stateMessage">Choose a state to find official scheme resources.</p>
-<a class="btn" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Explore Official Schemes ↗</a>
-</section>
-
+<section class="panel"><h2>🇮🇳 State Scheme Discovery</h2><p class="muted" id="stateMessage">Choose a state to see verified schemes available there.</p><a class="btn" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Explore Official Schemes ↗</a></section>
 <div class="two section">
-<section class="panel">
-<h2>📋 My Checklist</h2>
-<div id="tasks"></div>
-<input id="newTask" placeholder="Add a checklist item">
-<button class="btn" style="margin-top:9px" onclick="addTask()">Add item</button>
-</section>
-
-<section class="panel">
-<h2>⭐ Saved Schemes</h2>
-<div id="saved" class="muted">No saved schemes yet.</div>
-</section>
-</div>
-
-<section class="panel section">
-<h2>📌 Application Tracker</h2>
-<p class="muted">Save personal application notes on this device.</p>
-<input id="appName" placeholder="Scheme / Application Name">
-<select id="appStatus" style="margin-top:9px">
-<option>Planning to apply</option>
-<option>Documents being prepared</option>
-<option>Application submitted</option>
-<option>Waiting for update</option>
-<option>Completed</option>
-</select>
-<textarea id="appNote" style="margin-top:9px" placeholder="Your notes. Never enter Aadhaar, OTP, bank details or passwords."></textarea>
-<button class="btn" style="margin-top:9px" onclick="saveApplication()">Save Tracker</button>
-<div id="tracker" style="margin-top:12px"></div>
-</section>
-
-<section class="panel section">
-<h2>🤖 Scheme Saathi Help</h2>
-<p class="muted">This is a basic helper, not a live AI assistant.</p>
-<input id="question" placeholder="Ask about scholarships, farming, health...">
-<button class="btn" style="margin-top:9px" onclick="getHelp()">Get Guidance</button>
-<p id="answer" class="muted"></p>
-</section>
-
-<div class="notice">
-<strong>Important:</strong> Scheme Saathi AI is an independent information project, not a government website. Its database is a starter directory and is not a complete list of Indian schemes. Eligibility guidance is not an official decision. Always verify current rules, deadlines and benefits with the concerned government department. Never share Aadhaar OTP, bank passwords or other sensitive credentials here.
-</div>
-</main>
-
-<footer>Scheme Saathi AI • Independent Public Information Project</footer>
-
+<section class="panel"><h2>📋 My Checklist</h2><div id="tasks"></div><input id="newTask" placeholder="Add a checklist item"><button class="btn" style="margin-top:9px" onclick="addTask()">Add item</button></section>
+<section class="panel"><h2>⭐ Saved Schemes</h2><div id="saved" class="muted">No saved schemes yet.</div></section></div>
+<section class="panel section"><h2>📌 Application Tracker</h2><p class="muted">Save personal application notes on this device.</p><input id="appName" placeholder="Scheme / Application Name"><select id="appStatus" style="margin-top:9px"><option>Planning to apply</option><option>Documents being prepared</option><option>Application submitted</option><option>Waiting for update</option><option>Completed</option></select><textarea id="appNote" style="margin-top:9px" placeholder="Your notes. Never enter Aadhaar, OTP, bank details or passwords."></textarea><button class="btn" style="margin-top:9px" onclick="saveApplication()">Save Tracker</button><div id="tracker" style="margin-top:12px"></div></section>
+<section class="panel section"><h2>🤖 Scheme Saathi Help</h2><p class="muted">This is a basic helper, not a live AI assistant.</p><input id="question" placeholder="Ask about scholarships, farming, health..."><button class="btn" style="margin-top:9px" onclick="getHelp()">Get Guidance</button><p id="answer" class="muted"></p></section>
+<div class="notice"><strong>Important:</strong> Scheme Saathi AI is an independent information project, not a government website. Only records explicitly marked Active after official verification appear in the scheme list. The database may not cover every scheme. Always verify current rules, deadlines and benefits with the concerned department. Never share Aadhaar OTP, bank passwords or other sensitive credentials here.</div>
+</main><footer>Scheme Saathi AI • Independent Public Information Project</footer>
 <script>
-const API_URL="https://scheme-saathi-ai.onrender.com/api/schemes";
-
-const states=[
-"Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh",
-"Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka",
-"Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram",
-"Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu",
-"Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal",
-"Andaman and Nicobar Islands","Chandigarh",
-"Dadra and Nagar Haveli and Daman and Diu","Delhi",
-"Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"
-];
-
-const stateSelect=document.getElementById("state");
-states.forEach(s=>{
- const option=document.createElement("option");
- option.value=s;option.textContent=s;stateSelect.appendChild(option);
-});
-
-let schemes=[];
-let saved=JSON.parse(localStorage.getItem("ss_saved")||"[]");
-let tasks=JSON.parse(localStorage.getItem("ss_tasks")||"null")||
-[
- {text:"Read official scheme guidelines",done:false},
- {text:"Check eligibility and dates",done:false},
- {text:"Prepare required documents",done:false},
- {text:"Apply through official portal",done:false}
-];
+const API_BASE="https://scheme-saathi-ai.onrender.com";
+const SCHEMES_API=API_BASE+"/api/schemes";
+const STATES_API=API_BASE+"/api/states";
+let schemes=[], states=[], showAll=false, saved=JSON.parse(localStorage.getItem("ss_saved")||"[]");
+let tasks=JSON.parse(localStorage.getItem("ss_tasks")||"null")||[{text:"Read official scheme guidelines",done:false},{text:"Check eligibility and dates",done:false},{text:"Prepare required documents",done:false},{text:"Apply through official portal",done:false}];
 let tracker=JSON.parse(localStorage.getItem("ss_tracker")||"[]");
-
-async function loadSchemes(){
+const stateSelect=document.getElementById("state");
+async function loadData(){
  const status=document.getElementById("apiStatus");
- status.textContent="Connecting to live scheme database...";
  try{
-  const response=await fetch(API_URL);
-  if(!response.ok)throw new Error("Server returned "+response.status);
-  const data=await response.json();
-  if(!data||!Array.isArray(data.schemes))throw new Error("Invalid database format");
-  schemes=data.schemes;
-  status.textContent="✓ Connected! Scheme database loaded successfully.";
+  const [sr, tr]=await Promise.all([fetch(SCHEMES_API),fetch(STATES_API)]);
+  if(!sr.ok||!tr.ok)throw new Error("API response error");
+  const sd=await sr.json(), td=await tr.json();
+  if(!Array.isArray(sd.schemes)||!Array.isArray(td.states))throw new Error("Invalid API data");
+  schemes=sd.schemes; states=td.states;
+  states.forEach(st=>{const o=document.createElement("option");o.value=st.code;o.textContent=st.name;stateSelect.appendChild(o);});
+  status.textContent="✓ Connected. Scheme and State directories loaded.";
   render();
- }catch(error){
-  status.textContent="Unable to load database. Please refresh and try again. "+error.message;
-  document.getElementById("schemes").innerHTML=
-   '<div class="empty">Database connection failed. Please try again later.</div>';
-  document.getElementById("count").textContent="Unavailable";
- }
+ }catch(e){status.textContent="Could not load database. Please refresh. "+e.message;document.getElementById("schemes").innerHTML='<div class="empty">Database connection failed.</div>';}
 }
-
-function safeUrl(url){
- try{
-  const parsed=new URL(url);
-  return parsed.protocol==="https:"?parsed.href:null;
- }catch(e){return null}
+function selectedState(){return stateSelect.value;}
+function activeForSelection(){
+ const code=selectedState();
+ return schemes.filter(s=>{
+  if(s.status!=="Active")return false;
+  if(code==="ALL")return true;
+  if(s.scope==="National"||s.scope==="Central")return true;
+  return s.stateCode===code;
+ });
 }
-
 function render(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- const cat=document.getElementById("category").value;
- const grid=document.getElementById("schemes");
- const list=schemes.filter(s=>
-  (cat==="All"||s.category===cat)&&
-  [s.name,s.category,s.description,s.scope].join(" ").toLowerCase().includes(q)
- );
- document.getElementById("count").textContent=list.length+" schemes";
+ const q=document.getElementById("search").value.toLowerCase().trim(), cat=document.getElementById("category").value;
+ const grid=document.getElementById("schemes"), code=selectedState();
+ const list=activeForSelection().filter(s=>(cat==="All"||s.category===cat)&&[s.name,s.category,s.description,s.scope].join(" ").toLowerCase().includes(q));
+ const limit=code==="ALL"?10:5, visible=showAll?list:list.slice(0,limit);
+ document.getElementById("listTitle").textContent=code==="ALL"?"Top Active Schemes":"Top Active Schemes in "+(states.find(x=>x.code===code)?.name||"Selected Region");
+ document.getElementById("count").textContent=list.length+" verified active";
  grid.innerHTML="";
- if(!list.length){
-  grid.innerHTML='<div class="empty">No matching schemes in the current database. Try another search or visit MyScheme.</div>';
-  return;
- }
- list.forEach(s=>{
-  const card=document.createElement("article");
-  card.className="card";
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent=(s.category||"Other")+" • "+(s.scope||"");
-  const title=document.createElement("h3");
-  title.textContent=s.name||"Unnamed scheme";
-  const desc=document.createElement("p");
-  desc.textContent=s.description||"Visit the official portal for details.";
-  const actions=document.createElement("div");
-  actions.className="actions";
-  const linkUrl=safeUrl(s.officialUrl);
-  if(linkUrl){
-   const link=document.createElement("a");
-   link.href=linkUrl;link.target="_blank";link.rel="noopener";
-   link.textContent="Official Portal ↗";actions.appendChild(link);
-  }
-  const save=document.createElement("button");
-  save.textContent=saved.includes(s.id)?"★ Saved":"☆ Save";
-  save.onclick=()=>toggleSave(s.id);
-  actions.appendChild(save);
-  card.append(tag,title,desc,actions);
-  grid.appendChild(card);
+ if(!list.length){grid.innerHTML='<div class="empty">No verified Active schemes are currently available for this selection. Records without official Active verification are hidden.</div>';}
+ visible.forEach(s=>{
+  const card=document.createElement("article");card.className="card";
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=(s.category||"Other")+" • "+(s.scope||"");
+  const title=document.createElement("h3");title.textContent=s.name||"Unnamed scheme";
+  const desc=document.createElement("p");desc.textContent=s.description||"Visit the official portal for details.";
+  const actions=document.createElement("div");actions.className="actions";
+  const url=safeUrl(s.officialUrl);if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Official Portal ↗";actions.appendChild(a);}
+  const save=document.createElement("button");save.textContent=saved.includes(s.id)?"★ Saved":"☆ Save";save.onclick=()=>toggleSave(s.id);actions.appendChild(save);
+  card.append(tag,title,desc,actions);grid.appendChild(card);
  });
+ const see=document.getElementById("seeAll");
+ see.style.display=list.length>limit?"block":"none";
+ see.textContent=showAll?"Show Top "+limit:"See All Active Schemes ("+list.length+")";
+ document.getElementById("listNote").textContent=list.length>limit?(showAll?"Showing all matching verified active schemes.":"Showing "+limit+" of "+list.length+" matching schemes."):"";
+ renderSaved();
 }
-
-function chooseCategory(cat,button){
- document.getElementById("category").value=cat;
- document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
- button.classList.add("active");
- render();
-}
-
-function toggleSave(id){
- if(saved.includes(id))saved=saved.filter(x=>x!==id);
- else saved.push(id);
- localStorage.setItem("ss_saved",JSON.stringify(saved));
- render();renderSaved();
-}
-
-function renderSaved(){
- const box=document.getElementById("saved");box.innerHTML="";
- const list=saved.map(id=>schemes.find(s=>s.id===id)).filter(Boolean);
- if(!list.length){box.textContent="No saved schemes yet.";return;}
- list.forEach(s=>{
-  const p=document.createElement("p");
-  const a=document.createElement("a");
-  a.textContent=s.name;a.href=s.officialUrl;
-  a.target="_blank";a.rel="noopener";
-  p.appendChild(a);box.appendChild(p);
- });
-}
-
-function renderTasks(){
- const box=document.getElementById("tasks");box.innerHTML="";
- tasks.forEach((t,i)=>{
-  const row=document.createElement("div");row.className="item";
-  const label=document.createElement("label");
-  const cb=document.createElement("input");
-  cb.type="checkbox";cb.checked=t.done;
-  cb.onchange=()=>{
-   tasks[i].done=cb.checked;
-   localStorage.setItem("ss_tasks",JSON.stringify(tasks));
-  };
-  const text=document.createElement("span");text.textContent=t.text;
-  label.append(cb,text);row.appendChild(label);box.appendChild(row);
- });
-}
-function addTask(){
- const input=document.getElementById("newTask");
- if(!input.value.trim())return;
- tasks.push({text:input.value.trim(),done:false});
- input.value="";
- localStorage.setItem("ss_tasks",JSON.stringify(tasks));
- renderTasks();
-}
-
-function saveApplication(){
- const name=document.getElementById("appName").value.trim();
- if(!name){alert("Enter a scheme name first.");return;}
- tracker.push({
-  name,
-  status:document.getElementById("appStatus").value,
-  note:document.getElementById("appNote").value.trim(),
-  date:new Date().toLocaleDateString()
- });
- localStorage.setItem("ss_tracker",JSON.stringify(tracker));
- document.getElementById("appName").value="";
- document.getElementById("appNote").value="";
- renderTracker();
-}
-function renderTracker(){
- const box=document.getElementById("tracker");box.innerHTML="";
- if(!tracker.length){box.textContent="No tracker notes saved.";return;}
- tracker.forEach((t,i)=>{
-  const row=document.createElement("div");row.className="item";
-  const name=document.createElement("strong");name.textContent=t.name;
-  const detail=document.createElement("p");
-  detail.className="muted";
-  detail.textContent=t.status+" • "+t.date+(t.note?" • "+t.note:"");
-  const del=document.createElement("button");del.className="btn secondary";
-  del.textContent="Delete";
-  del.onclick=()=>{
-   tracker.splice(i,1);
-   localStorage.setItem("ss_tracker",JSON.stringify(tracker));
-   renderTracker();
-  };
-  row.append(name,detail,del);box.appendChild(row);
- });
-}
-
-function showState(){
- const value=stateSelect.value;
- document.getElementById("stateMessage").textContent=
- value==="All India"
- ?"Explore central and state scheme information through the official MyScheme portal."
- :"Selected: "+value+". State-specific entries are not yet included in our starter database. Visit MyScheme and the official state government portal to verify available schemes.";
-}
-
-function getHelp(){
- const q=document.getElementById("question").value.toLowerCase();
- let msg="Visit MyScheme to search central and state government schemes. Check official eligibility rules before applying.";
- if(q.includes("student")||q.includes("scholar"))
-  msg="For scholarships, visit scholarships.gov.in and check your state education department's official website.";
- else if(q.includes("farmer")||q.includes("agri"))
-  msg="For farmer information, visit pmkisan.gov.in and your state agriculture department's official website.";
- else if(q.includes("health"))
-  msg="For health scheme information, visit pmjay.gov.in and check current beneficiary criteria.";
- else if(q.includes("job")||q.includes("employment"))
-  msg="Explore ncs.gov.in and the Skill India Digital Hub for career resources.";
- else if(q.includes("business"))
-  msg="Explore Startup India and the official Udyam Registration portal.";
- document.getElementById("answer").textContent=msg;
-}
-
-function toggleTheme(){
- document.body.classList.toggle("dark");
- const dark=document.body.classList.contains("dark");
- localStorage.setItem("ss_theme",dark?"dark":"light");
- document.getElementById("theme").textContent=dark?"☀️":"🌙";
-}
-
-if(localStorage.getItem("ss_theme")==="dark"){
- document.body.classList.add("dark");
- document.getElementById("theme").textContent="☀️";
-}
-
-renderTasks();
-renderSaved();
-renderTracker();
-loadSchemes();
+function safeUrl(url){try{const u=new URL(url);return u.protocol==="https:"?u.href:null;}catch(e){return null;}}
+function toggleAll(){showAll=!showAll;render();}
+function onStateChange(){showAll=false;const code=selectedState();const name=code==="ALL"?"All India":states.find(s=>s.code===code)?.name||"Selected region";document.getElementById("stateMessage").textContent=code==="ALL"?"Showing verified active schemes across the available national and state dataset.":"Showing verified active State schemes for "+name+" plus National schemes. Coverage depends on records currently verified in the database.";render();}
+function chooseCategory(cat,button){document.getElementById("category").value=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));button.classList.add("active");showAll=false;render();}
+function toggleSave(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem("ss_saved",JSON.stringify(saved));render();}
+function renderSaved(){const box=document.getElementById("saved");box.innerHTML="";const list=saved.map(id=>schemes.find(s=>s.id===id)).filter(Boolean);if(!list.length){box.textContent="No saved schemes yet.";return;}list.forEach(s=>{const p=document.createElement("p"),a=document.createElement("a");a.textContent=s.name;a.href=s.officialUrl||"#";a.target="_blank";a.rel="noopener";p.appendChild(a);box.appendChild(p);});}
+function renderTasks(){const box=document.getElementById("tasks");box.innerHTML="";tasks.forEach((t,i)=>{const row=document.createElement("div");row.className="item";const label=document.createElement("label"),cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;localStorage.setItem("ss_tasks",JSON.stringify(tasks));};const span=document.createElement("span");span.textContent=t.text;label.append(cb,span);row.appendChild(label);box.appendChild(row);});}
+function addTask(){const input=document.getElementById("newTask");if(!input.value.trim())return;tasks.push({text:input.value.trim(),done:false});input.value="";localStorage.setItem("ss_tasks",JSON.stringify(tasks));renderTasks();}
+function saveApplication(){const name=document.getElementById("appName").value.trim();if(!name){alert("Enter a scheme name first.");return;}tracker.push({name,status:document.getElementById("appStatus").value,note:document.getElementById("appNote").value.trim(),date:new Date().toLocaleDateString()});localStorage.setItem("ss_tracker",JSON.stringify(tracker));document.getElementById("appName").value="";document.getElementById("appNote").value="";renderTracker();}
+function renderTracker(){const box=document.getElementById("tracker");box.innerHTML="";if(!tracker.length){box.textContent="No tracker notes saved.";return;}tracker.forEach((t,i)=>{const row=document.createElement("div");row.className="item";const name=document.createElement("strong");name.textContent=t.name;const detail=document.createElement("p");detail.className="muted";detail.textContent=t.status+" • "+t.date+(t.note?" • "+t.note:"");const del=document.createElement("button");del.className="btn secondary";del.textContent="Delete";del.onclick=()=>{tracker.splice(i,1);localStorage.setItem("ss_tracker",JSON.stringify(tracker));renderTracker();};row.append(name,detail,del);box.appendChild(row);});}
+function getHelp(){const q=document.getElementById("question").value.toLowerCase();let msg="Visit MyScheme to search central and state government schemes. Check official eligibility rules before applying.";if(q.includes("student")||q.includes("scholar"))msg="For scholarships, visit scholarships.gov.in and your state education department's official website.";else if(q.includes("farmer")||q.includes("agri"))msg="For farmer information, visit pmkisan.gov.in and your state agriculture department's official website.";else if(q.includes("health"))msg="For health scheme information, visit pmjay.gov.in and check current beneficiary criteria.";else if(q.includes("job")||q.includes("employment"))msg="Explore ncs.gov.in and Skill India Digital Hub for career resources.";else if(q.includes("business"))msg="Explore Startup India and the official Udyam Registration portal.";document.getElementById("answer").textContent=msg;}
+function toggleTheme(){document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");localStorage.setItem("ss_theme",dark?"dark":"light");document.getElementById("theme").textContent=dark?"☀️":"🌙";}
+if(localStorage.getItem("ss_theme")==="dark"){document.body.classList.add("dark");document.getElementById("theme").textContent="☀️";}
+renderTasks();renderSaved();renderTracker();loadData();
 </script>
-</body>
-</html>
+</body></html>
