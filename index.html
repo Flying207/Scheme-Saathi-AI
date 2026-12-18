@@ -146,7 +146,8 @@ function createCard(s){
 function render(){
  const records=filteredRecords(),code=$("stateSelect").value,limit=code==="ALL"?10:5;
  const grid=$("schemeGrid");grid.replaceChildren();
- $("listHeading").textContent=code==="ALL"?"Top 10 All India Schemes":"Top 5 Schemes in "+stateName(code);
+ const t=translations[currentLang];
+$("listHeading").textContent=code==="ALL"?t.topAll:(currentLang==="hi"?stateName(code)+" "+t.topState: t.topState+stateName(code));
  $("resultCount").textContent=records.length+" matching database records";
  const visible=showAll?records:records.slice(0,limit);
  if(!visible.length){const e=document.createElement("div");e.className="empty";e.textContent="No matching scheme records in this project's database yet. Explore the official directory below. Unverified records are not labelled Active or Not Active.";grid.appendChild(e);}
