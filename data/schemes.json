@@ -1,93 +1,226 @@
 {
   "project": "Scheme Saathi AI",
   "version": "1.1",
- "states": [
-  {"code":"AP","name":"Andhra Pradesh","type":"State"},
-  {"code":"AR","name":"Arunachal Pradesh","type":"State"},
-  {"code":"AS","name":"Assam","type":"State"},
-  {"code":"BR","name":"Bihar","type":"State"},
-  {"code":"CG","name":"Chhattisgarh","type":"State"},
-  {"code":"GA","name":"Goa","type":"State"},
-  {"code":"GJ","name":"Gujarat","type":"State"},
-  {"code":"HR","name":"Haryana","type":"State"},
-  {"code":"HP","name":"Himachal Pradesh","type":"State"},
-  {"code":"JH","name":"Jharkhand","type":"State"},
-  {"code":"KA","name":"Karnataka","type":"State"},
-  {"code":"KL","name":"Kerala","type":"State"},
-  {"code":"MP","name":"Madhya Pradesh","type":"State"},
-  {"code":"MH","name":"Maharashtra","type":"State"},
-  {"code":"MN","name":"Manipur","type":"State"},
-  {"code":"ML","name":"Meghalaya","type":"State"},
-  {"code":"MZ","name":"Mizoram","type":"State"},
-  {"code":"NL","name":"Nagaland","type":"State"},
-  {"code":"OD","name":"Odisha","type":"State"},
-  {"code":"PB","name":"Punjab","type":"State"},
-  {"code":"RJ","name":"Rajasthan","type":"State"},
-  {"code":"SK","name":"Sikkim","type":"State"},
-  {"code":"TN","name":"Tamil Nadu","type":"State"},
-  {"code":"TS","name":"Telangana","type":"State"},
-  {"code":"TR","name":"Tripura","type":"State"},
-  {"code":"UP","name":"Uttar Pradesh","type":"State"},
-  {"code":"UK","name":"Uttarakhand","type":"State"},
-  {"code":"WB","name":"West Bengal","type":"State"},
-  {"code":"AN","name":"Andaman and Nicobar Islands","type":"UT"},
-  {"code":"CH","name":"Chandigarh","type":"UT"},
-  {"code":"DN","name":"Dadra and Nagar Haveli and Daman and Diu","type":"UT"},
-  {"code":"DL","name":"Delhi","type":"UT"},
-  {"code":"JK","name":"Jammu and Kashmir","type":"UT"},
-  {"code":"LA","name":"Ladakh","type":"UT"},
-  {"code":"LD","name":"Lakshadweep","type":"UT"},
-  {"code":"PY","name":"Puducherry","type":"UT"}
-],
   "schemes": [
-    {
-      "id": "nsp",
-      "name": "National Scholarship Portal",
-      "category": "Education",
-      "scope": "National",
-      "officialUrl": "https://scholarships.gov.in/"
-    },
     {
       "id": "pm-kisan",
       "name": "PM-KISAN",
       "category": "Agriculture",
-      "scope": "National",
-      "officialUrl": "https://pmkisan.gov.in/"
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmkisan.gov.in/",
+      "description": "Income support for eligible farmer families."
+    },
+    {
+      "id": "pmay-urban-2",
+      "name": "Pradhan Mantri Awas Yojana – Urban 2.0",
+      "category": "Housing",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmay-urban.gov.in/",
+      "description": "Urban housing assistance; check current eligibility and application window."
+    },
+    {
+      "id": "pmay-gramin",
+      "name": "Pradhan Mantri Awaas Yojana – Gramin",
+      "category": "Housing",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmayg.nic.in/",
+      "description": "Rural housing assistance for eligible households."
     },
     {
       "id": "pmjay",
-      "name": "Ayushman Bharat PM-JAY",
+      "name": "Ayushman Bharat – PM-JAY",
       "category": "Health",
-      "scope": "National",
-      "officialUrl": "https://pmjay.gov.in/"
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmjay.gov.in/",
+      "description": "Health coverage for eligible beneficiaries."
     },
     {
-      "id": "myscheme",
-      "name": "MyScheme",
-      "category": "Other",
-      "scope": "National",
-      "officialUrl": "https://www.myscheme.gov.in/"
+      "id": "pmuy",
+      "name": "Pradhan Mantri Ujjwala Yojana",
+      "category": "Energy",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://www.pmuy.gov.in/",
+      "description": "LPG connection support for eligible households."
     },
     {
-      "id": "bihar-medhasoft",
-      "name": "Bihar Matric and Inter Scholarship Portal",
-      "category": "Education",
-      "scope": "Bihar",
-      "officialUrl": "https://medhasoft.bihar.gov.in/"
+      "id": "pm-vishwakarma",
+      "name": "PM Vishwakarma",
+      "category": "Skill Development",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmvishwakarma.gov.in/",
+      "description": "Support for eligible traditional artisans and craftspeople."
     },
     {
-      "id": "bihar-dbt",
-      "name": "Bihar Direct Benefit Transfer Scheme Registry",
-      "category": "Other",
-      "scope": "Bihar",
-      "officialUrl": "https://dbt.bihar.gov.in/wp/SchemeList.aspx"
+      "id": "pm-svanidhi",
+      "name": "PM SVANidhi",
+      "category": "Business",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmsvanidhi.mohua.gov.in/",
+      "description": "Working-capital support for eligible street vendors."
     },
     {
-      "id": "bihar-agriculture",
-      "name": "Bihar Agriculture Department Schemes",
+      "id": "apy",
+      "name": "Atal Pension Yojana",
+      "category": "Pension",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://www.npscra.nsdl.co.in/scheme-details.php",
+      "description": "Pension scheme; check current joining conditions."
+    },
+    {
+      "id": "pmjjby",
+      "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+      "category": "Insurance",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://jansuraksha.gov.in/",
+      "description": "Life insurance scheme; check current terms."
+    },
+    {
+      "id": "pmsby",
+      "name": "Pradhan Mantri Suraksha Bima Yojana",
+      "category": "Insurance",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://jansuraksha.gov.in/",
+      "description": "Accident insurance scheme; check current terms."
+    },
+    {
+      "id": "sukanya",
+      "name": "Sukanya Samriddhi Account",
+      "category": "Savings",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://www.indiapost.gov.in/",
+      "description": "Small savings scheme for eligible girl children."
+    },
+    {
+      "id": "mudra",
+      "name": "Pradhan Mantri MUDRA Yojana",
+      "category": "Business",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://www.mudra.org.in/",
+      "description": "Loans through lending institutions for eligible micro enterprises."
+    },
+    {
+      "id": "pmfme",
+      "name": "PM Formalisation of Micro Food Processing Enterprises",
+      "category": "Business",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmfme.mofpi.gov.in/",
+      "description": "Support for eligible micro food-processing enterprises."
+    },
+    {
+      "id": "pmkusum",
+      "name": "PM-KUSUM",
       "category": "Agriculture",
-      "scope": "Bihar",
-      "officialUrl": "https://dbtagriculture.bihar.gov.in/Krishimis/WebPortal/Scheme.aspx"
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmkusum.mnre.gov.in/",
+      "description": "Support for eligible farmers and solar energy components."
+    },
+    {
+      "id": "pmmvy",
+      "name": "Pradhan Mantri Matru Vandana Yojana",
+      "category": "Women & Child",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmmvy.wcd.gov.in/",
+      "description": "Maternity benefit scheme; check current eligibility."
+    },
+    {
+      "id": "poshan",
+      "name": "POSHAN Abhiyaan",
+      "category": "Women & Child",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://poshanabhiyaan.gov.in/",
+      "description": "Nutrition programme information and services."
+    },
+    {
+      "id": "pmgsy",
+      "name": "Pradhan Mantri Gram Sadak Yojana",
+      "category": "Infrastructure",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://pmgsy.nic.in/",
+      "description": "Rural road connectivity programme."
+    },
+    {
+      "id": "nsp-portal",
+      "name": "National Scholarship Portal (directory)",
+      "category": "Education",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://scholarships.gov.in/",
+      "description": "Scholarship portal listing; this is a portal, not one individual scheme."
+    },
+    {
+      "id": "myscheme-directory",
+      "name": "myScheme (scheme discovery directory)",
+      "category": "Other",
+      "scope": "Central",
+      "stateCode": "ALL",
+      "status": "Not verified",
+      "officialUrl": "https://www.myscheme.gov.in/search",
+      "description": "Government scheme discovery directory; this is a portal, not one individual scheme."
+    },
+    {
+      "id": "bihar-student-credit-card",
+      "name": "Bihar Student Credit Card Scheme",
+      "category": "Education",
+      "scope": "State",
+      "stateCode": "BR",
+      "status": "Not verified",
+      "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      "description": "Education loan support; verify current eligibility and application details."
+    },
+    {
+      "id": "bihar-self-help-allowance",
+      "name": "Mukhyamantri Nishchay Swayam Sahayata Bhatta Yojana",
+      "category": "Employment",
+      "scope": "State",
+      "stateCode": "BR",
+      "status": "Not verified",
+      "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      "description": "Bihar assistance programme; verify current eligibility."
+    },
+    {
+      "id": "bihar-kushal-yuva",
+      "name": "Kushal Yuva Program",
+      "category": "Skill Development",
+      "scope": "State",
+      "stateCode": "BR",
+      "status": "Not verified",
+      "officialUrl": "https://www.7nishchay-yuvaupmission.bihar.gov.in/",
+      "description": "Skill training programme; verify current availability."
     }
   ]
 }
