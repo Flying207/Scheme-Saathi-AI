@@ -41,7 +41,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 </style>
 </head>
 <body>
-<header><nav><div class="logo">✦ Scheme Saathi AI</div><button class="btn secondary" id="themeBtn" type="button">🌙 Theme</button></nav></header>
+ <header>
+<nav>
+  <div class="logo">✦ Scheme Saathi AI</div>
+  <div style="display:flex;gap:8px">
+    <button class="btn secondary" id="langBtn" type="button">हिंदी</button>
+    <button class="btn secondary" id="themeBtn" type="button">🌙 Theme</button>
+  </div>
+</nav>
+</header>
 <main>
 <section class="hero">
 <h1>Find Government Schemes for You</h1>
@@ -166,7 +174,88 @@ $("searchBtn").addEventListener("click",render);
 $("seeAllBtn").addEventListener("click",()=>{showAll=!showAll;render();});
 $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("ssa_theme",document.body.classList.contains("dark")?"dark":"light");});
 if(localStorage.getItem("ssa_theme")==="dark")document.body.classList.add("dark");
-load();
+let currentLang = localStorage.getItem("ssa_lang") || "en";
+
+const translations = {
+  en: {
+    hero: "Find Government Schemes for You",
+    intro: "Explore Central and State/UT government scheme information. Check the status, read official details and verify eligibility before applying.",
+    search: "Search",
+    searchPlaceholder: "Search by scheme, benefit or category",
+    allIndia: "All India",
+    allCategories: "All categories",
+    allStatuses: "All statuses",
+    active: "Active",
+    inactive: "Not Active",
+    unknown: "Not verified",
+    topAll: "Top 10 All India Schemes",
+    topState: "Top 5 Schemes in ",
+    explore: "🇮🇳 Explore Official Government Schemes",
+    exploreText: "Use the official Government of India scheme directory to explore additional Central and State/UT schemes.",
+    exploreButton: "Explore All Government Schemes ↗",
+    about: "About Scheme Saathi AI",
+    official: "Official Details ↗",
+    seeAll: "See All Schemes",
+    allCount: "matching database records"
+  },
+  hi: {
+    hero: "अपने लिए सरकारी योजनाएँ खोजें",
+    intro: "केंद्र और राज्य/केंद्र शासित प्रदेशों की सरकारी योजनाओं की जानकारी पाएँ। आवेदन से पहले पात्रता और आधिकारिक विवरण जाँचें।",
+    search: "खोजें",
+    searchPlaceholder: "योजना, लाभ या श्रेणी से खोजें",
+    allIndia: "पूरा भारत",
+    allCategories: "सभी श्रेणियाँ",
+    allStatuses: "सभी स्थितियाँ",
+    active: "सक्रिय",
+    inactive: "बंद",
+    unknown: "सत्यापित नहीं",
+    topAll: "भारत की टॉप 10 योजनाएँ",
+    topState: "की टॉप 5 योजनाएँ",
+    explore: "🇮🇳 सरकारी योजनाएँ देखें",
+    exploreText: "केंद्र और राज्य की अन्य सरकारी योजनाओं के लिए आधिकारिक सरकारी निर्देशिका देखें।",
+    exploreButton: "सभी सरकारी योजनाएँ देखें ↗",
+    about: "Scheme Saathi AI के बारे में",
+    official: "आधिकारिक जानकारी ↗",
+    seeAll: "सभी योजनाएँ देखें",
+    allCount: "योजनाएँ उपलब्ध"
+  }
+};
+
+function applyLanguage() {
+  const t = translations[currentLang];
+  const hindi = currentLang === "hi";
+
+  document.querySelector(".hero h1").textContent = t.hero;
+  document.querySelector(".hero p").textContent = t.intro;
+  $("searchInput").placeholder = t.searchPlaceholder;
+  $("searchBtn").textContent = t.search;
+
+  $("stateSelect").options[0].textContent = t.allIndia;
+  $("categorySelect").options[0].textContent = t.allCategories;
+  $("statusSelect").options[0].textContent = t.allStatuses;
+
+  $("statusSelect").options[1].textContent = t.active;
+  $("statusSelect").options[2].textContent = t.inactive;
+  $("statusSelect").options[3].textContent = t.unknown;
+
+  document.querySelector(".panel h2").textContent = t.explore;
+  document.querySelector(".panel p").textContent = t.exploreText;
+  document.querySelector(".panel a").textContent = t.exploreButton;
+
+  document.querySelectorAll(".panel h2")[1].textContent = t.about;
+
+  $("langBtn").textContent = hindi ? "English" : "हिंदी";
+  document.documentElement.lang = currentLang;
+
+  render();
+}
+
+$("langBtn").addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "hi" : "en";
+  localStorage.setItem("ssa_lang", currentLang);
+  applyLanguage();
+});
+ load();
 </script>
 </body>
 </html>
