@@ -295,6 +295,149 @@ let lang = localStorage.getItem("ssa_lang") || "en";
 const $ = id => document.getElementById(id);
 const norm = v => String(v ?? "").trim().toLowerCase();
 
+const TOP_10_DETAILS = {
+ "apy": {
+  en: {
+   eligibility: "Indian citizens aged 18–40 years with a savings bank or post office account (check tax/subscriber rules on PFRDA).",
+   benefits: "Contributory pension after age 60 based on chosen plan and contribution history.",
+   documents: "Bank/post office account details, mobile number, and identity/address proof as required by bank.",
+   howToApply: "Enroll through your participating bank branch, post office, or net banking APY section."
+  },
+  hi: {
+   eligibility: "18–40 वर्ष के भारतीय नागरिक जिनका बैंक या पोस्ट ऑफिस खाता हो (नियम PFRDA पर देखें)।",
+   benefits: "60 वर्ष की आयु के बाद चुने गए विकल्प और अंशदान के अनुसार पेंशन।",
+   documents: "बैंक/पोस्ट ऑफिस खाता विवरण, मोबाइल नंबर और बैंक द्वारा मांगा गया पहचान/पता प्रमाण।",
+   howToApply: "अपने बैंक, पोस्ट ऑफिस या नेट बैंकिंग के माध्यम से APY के लिए आवेदन करें।"
+  }
+ },
+ "pmjay": {
+  en: {
+   eligibility: "Eligible families identified under SECC/inclusion criteria across participating States and UTs.",
+   benefits: "Cashless secondary and tertiary hospitalization cover at empanelled hospitals per official guidelines.",
+   documents: "Family/ration/identity verification details as required for Ayushman card issuance.",
+   howToApply: "Verify eligibility on pmjay.gov.in or visit a CSC / empanelled hospital Ayushman desk."
+  },
+  hi: {
+   eligibility: "भाग लेने वाले राज्यों/UTs में निर्धारित पात्र परिवार।",
+   benefits: "सूचीबद्ध अस्पतालों में निर्धारित नियमों के अनुसार कैशलेस उपचार सुविधा।",
+   documents: "आयुष्मान कार्ड के लिए आवश्यक पहचान/परिवार सत्यापन दस्तावेज़।",
+   howToApply: "pmjay.gov.in पर पात्रता जाँचें या CSC / सूचीबद्ध अस्पताल के हेल्पडेस्क से संपर्क करें।"
+  }
+ },
+ "bihar-student-credit-card": {
+  en: {
+   eligibility: "Domicile students of Bihar pursuing recognized higher education courses per BSCC guidelines.",
+   benefits: "Education loan assistance for tuition, accommodation, and study expenses under Bihar 7 Nishchay.",
+   documents: "Residence proof, academic mark sheets/admission proof, income/bank details as listed on portal.",
+   howToApply: "Register on the official Bihar 7 Nishchay portal and complete DRCC verification."
+  },
+  hi: {
+   eligibility: "BSCC नियमों के अनुसार उच्च शिक्षा करने वाले बिहार के निवासी छात्र।",
+   benefits: "बिहार 7 निश्चय के तहत पढ़ाई व संबंधित खर्चों के लिए शिक्षा ऋण सहायता।",
+   documents: "निवास प्रमाण, शैक्षणिक प्रमाणपत्र/प्रवेश पत्र, आय व बैंक विवरण (पोर्टल अनुसार)।",
+   howToApply: "आधिकारिक बिहार 7 निश्चय पोर्टल पर पंजीकरण कर DRCC सत्यापन कराएँ।"
+  }
+ },
+ "bihar-kushal-yuva": {
+  en: {
+   eligibility: "Eligible youth of Bihar meeting age and educational criteria listed on the KYP portal.",
+   benefits: "Structured IT, language, and soft-skills training at accredited Skill Development Centres.",
+   documents: "Identity, residence, and qualification proofs as specified by BSDM/KYP.",
+   howToApply: "Apply via the official Bihar 7 Nishchay / KYP portal and select a training centre."
+  },
+  hi: {
+   eligibility: "KYP पोर्टल पर निर्धारित आयु व शैक्षणिक पात्रता रखने वाले बिहार के युवा।",
+   benefits: "मान्यता प्राप्त केंद्रों पर IT, भाषा और सॉफ्ट स्किल्स प्रशिक्षण।",
+   documents: "पहचान, निवास और योग्यता प्रमाणपत्र (KYP निर्देशानुसार)।",
+   howToApply: "आधिकारिक पोर्टल पर आवेदन कर प्रशिक्षण केंद्र चुनें।"
+  }
+ },
+ "bihar-self-help-allowance": {
+  en: {
+   eligibility: "Eligible unemployed youth of Bihar meeting MNSSBY age, education, and non-enrollment rules.",
+   benefits: "Monthly self-help allowance as notified under Mukhyamantri Nishchay Swayam Sahayata Bhatta Yojana.",
+   documents: "Residence, education certificates, bank account, and undertaking documents per portal.",
+   howToApply: "Apply on the official Bihar 7 Nishchay portal and complete counselling/verification."
+  },
+  hi: {
+   eligibility: "MNSSBY के आयु, योग्यता व अन्य नियमों के अनुसार पात्र बेरोजगार युवा।",
+   benefits: "योजना के तहत निर्धारित मासिक सहायता भत्ता।",
+   documents: "निवास, शैक्षणिक प्रमाणपत्र, बैंक विवरण व आवश्यक घोषणा पत्र।",
+   howToApply: "आधिकारिक पोर्टल पर आवेदन कर सत्यापन प्रक्रिया पूरी करें।"
+  }
+ },
+ "myscheme-directory": {
+  en: {
+   eligibility: "Open to Indian citizens searching Central, State, and UT schemes.",
+   benefits: "Centralized scheme discovery, eligibility checks, and official portal links.",
+   documents: "Depends on the individual scheme selected on myScheme.",
+   howToApply: "Open myscheme.gov.in/search, filter by state/category, and follow the linked portal."
+  },
+  hi: {
+   eligibility: "केंद्र, राज्य और UT की योजनाएँ खोजने वाले भारतीय नागरिकों के लिए उपलब्ध।",
+   benefits: "योजनाओं की खोज, पात्रता जानकारी और आधिकारिक पोर्टल लिंक।",
+   documents: "चुनी गई व्यक्तिगत योजना के अनुसार।",
+   howToApply: "myscheme.gov.in/search खोलें, फ़िल्टर लगाएँ और संबंधित पोर्टल पर जाएँ।"
+  }
+ },
+ "nsp-portal": {
+  en: {
+   eligibility: "Varies by individual Central/UGC/AICTE/State scholarship listed on NSP.",
+   benefits: "Scholarship discovery, OTR/application tracking, and disbursal as per scheme rules.",
+   documents: "Student ID/OTR details, academic records, category/income certificates as required.",
+   howToApply: "Check scheme-wise open dates on scholarships.gov.in and apply before deadline."
+  },
+  hi: {
+   eligibility: "NSP पर सूचीबद्ध प्रत्येक छात्रवृत्ति योजना के अनुसार अलग-अलग।",
+   benefits: "नियमों के अनुसार छात्रवृत्ति आवेदन, ट्रैकिंग और भुगतान।",
+   documents: "OTR/पहचान विवरण, अंकपत्र, आय/वर्ग प्रमाणपत्र (योजनानुसार)।",
+   howToApply: "scholarships.gov.in पर अंतिम तिथि देखें और ऑनलाइन आवेदन करें।"
+  }
+ },
+ "pm-svanidhi": {
+  en: {
+   eligibility: "Eligible street vendors with vending certificate/survey proof per MoHUA guidelines.",
+   benefits: "Working capital credit access and digital transaction incentives as notified.",
+   documents: "Identity proof, vending certificate/letter of recommendation, bank account details.",
+   howToApply: "Apply via pmsvanidhi.mohua.gov.in, CSC, or ULB helpdesk."
+  },
+  hi: {
+   eligibility: "MoHUA दिशानिर्देशों के अनुसार पात्र स्ट्रीट वेंडर।",
+   benefits: "कार्यशील पूँजी ऋण सुविधा व संबंधित लाभ (नियमानुसार)।",
+   documents: "पहचान प्रमाण, वेंडिंग प्रमाणपत्र/अनुशंसा पत्र और बैंक विवरण।",
+   howToApply: "pmsvanidhi.mohua.gov.in, CSC या नगर निकाय के माध्यम से आवेदन करें।"
+  }
+ },
+ "pm-vishwakarma": {
+  en: {
+   eligibility: "Artisans and craftspeople in notified trades meeting age and self-employment criteria.",
+   benefits: "Skill training, toolkit support, digital incentives, and credit linkage per scheme rules.",
+   documents: "Identity, mobile number, bank/family verification details as required on portal.",
+   howToApply: "Register via CSC or pmvishwakarma.gov.in following official verification steps."
+  },
+  hi: {
+   eligibility: "निर्धारित पारंपरिक कार्यों से जुड़े पात्र कारीगर व शिल्पकार।",
+   benefits: "प्रशिक्षण, टूलकिट सहायता व ऋण सुविधा (योजना के नियमों के अनुसार)।",
+   documents: "पहचान प्रमाण, मोबाइल नंबर, बैंक/परिवार विवरण।",
+   howToApply: "CSC या pmvishwakarma.gov.in के माध्यम से सत्यापन सहित पंजीकरण करें।"
+  }
+ },
+ "pm-kisan": {
+  en: {
+   eligibility: "Eligible landholding farmer families subject to official PM-KISAN exclusion criteria.",
+   benefits: "Direct income support deposited to eligible bank accounts per government schedule.",
+   documents: "Aadhaar-linked bank details, land records as applicable, and active e-KYC.",
+   howToApply: "Check status/registration options on pmkisan.gov.in or via CSC/agriculture office."
+  },
+  hi: {
+   eligibility: "PM-KISAN के नियमों व अपवादों के अधीन पात्र कृषक परिवार।",
+   benefits: "सरकारी समय-सारिणी के अनुसार बैंक खाते में प्रत्यक्ष आय सहायता।",
+   documents: "बैंक विवरण, भूमि अभिलेख (लागू अनुसार) और e-KYC।",
+   howToApply: "pmkisan.gov.in या CSC / कृषि कार्यालय के माध्यम से जानकारी व पंजीकरण देखें।"
+  }
+ }
+};
+
 const words = {
  en:{
   heroTitle:"Find Government Schemes for You",
@@ -308,7 +451,11 @@ const words = {
   noRecords:"No matching scheme records in this project's database yet.",
   central:"Central",state:"State",view:"View Details",
   official:"Official Details ↗",apply:"Official Apply Website ↗",
-  notAvailable:"Not available",
+  notAvailable:"View official portal for current details.",
+  fallbackEligibility:"Check official eligibility rules on the department portal linked below.",
+  fallbackBenefits:"Refer to the official scheme notification for current benefits and terms.",
+  fallbackDocuments:"Identity, residence, and scheme-specific documents (verify on official portal).",
+  fallbackHowToApply:"Click 'Official Details ↗' below to view official instructions and application links.",
   description:"Full Scheme Description",
   eligibility:"Who Can Apply (Eligibility)",
   benefits:"Benefits",
@@ -338,7 +485,11 @@ const words = {
   noRecords:"इस प्रोजेक्ट के डेटाबेस में अभी कोई मिलती-जुलती योजना उपलब्ध नहीं है।",
   central:"केंद्र",state:"राज्य",view:"पूरी जानकारी देखें",
   official:"आधिकारिक जानकारी ↗",apply:"आधिकारिक आवेदन वेबसाइट ↗",
-  notAvailable:"उपलब्ध नहीं",
+  notAvailable:"वर्तमान जानकारी के लिए आधिकारिक पोर्टल देखें।",
+  fallbackEligibility:"पात्रता के नियम नीचे दिए गए आधिकारिक विभाग पोर्टल पर देखें।",
+  fallbackBenefits:"वर्तमान लाभ और शर्तों के लिए आधिकारिक अधिसूचना देखें।",
+  fallbackDocuments:"पहचान, निवास और योजना-अनुसार आवश्यक दस्तावेज़ आधिकारिक पोर्टल पर जाँचें।",
+  fallbackHowToApply:"आधिकारिक प्रक्रिया के लिए नीचे 'आधिकारिक जानकारी ↗' पर क्लिक करें।",
   description:"योजना का पूरा विवरण",
   eligibility:"कौन आवेदन कर सकता है (पात्रता)",
   benefits:"क्या लाभ मिलेगा",
@@ -534,7 +685,7 @@ function createCard(s){
  return card;
 }
 
-function addDetailSection(container,heading,value){
+function addDetailSection(container,heading,value,fallbackText){
  const section=document.createElement("section");
  section.className="detail-section";
 
@@ -542,16 +693,16 @@ function addDetailSection(container,heading,value){
  h.textContent=heading;
 
  const p=document.createElement("p");
- p.textContent=formatValue(value);
+ p.textContent=formatValue(value,fallbackText || t("notAvailable"));
 
  section.append(h,p);
  container.appendChild(section);
 }
 
-function formatValue(value){
- if(value===undefined || value===null || value==="")return t("notAvailable");
+function formatValue(value,fallbackText){
+ if(value===undefined || value===null || value==="")return fallbackText;
  if(Array.isArray(value)){
-  return value.length ? value.map((x,i)=>(i+1)+". "+String(x)).join("\n") : t("notAvailable");
+  return value.length ? value.map((x,i)=>(i+1)+". "+String(x)).join("\n") : fallbackText;
  }
  if(typeof value==="object"){
   return Object.entries(value).map(([k,v])=>k+": "+String(v)).join("\n");
@@ -578,17 +729,39 @@ function showSchemeDetails(s){
  category.textContent=s.category || t("notAvailable");
  meta.appendChild(category);
 
+ const topEntry=TOP_10_DETAILS[s.id]?.[lang] || TOP_10_DETAILS[s.id]?.en || null;
+
  const content=$("detailContent");
  content.replaceChildren();
 
  addDetailSection(content,t("description"),translatedValue(s,"description"));
- addDetailSection(content,t("eligibility"),translatedValue(s,"eligibility"));
- addDetailSection(content,t("benefits"),translatedValue(s,"benefits"));
- addDetailSection(content,t("documents"),translatedValue(s,"documents"));
- addDetailSection(content,t("howToApply"),translatedValue(s,"applicationProcess") || translatedValue(s,"howToApply"));
- addDetailSection(content,t("status"),st);
+ addDetailSection(
+  content,
+  t("eligibility"),
+  translatedValue(s,"eligibility") || topEntry?.eligibility,
+  t("fallbackEligibility")
+ );
+ addDetailSection(
+  content,
+  t("benefits"),
+  translatedValue(s,"benefits") || topEntry?.benefits,
+  t("fallbackBenefits")
+ );
+ addDetailSection(
+  content,
+  t("documents"),
+  translatedValue(s,"documents") || s.requiredDocuments || topEntry?.documents,
+  t("fallbackDocuments")
+ );
+ addDetailSection(
+  content,
+  t("howToApply"),
+  translatedValue(s,"applicationProcess") || translatedValue(s,"howToApply") || topEntry?.howToApply,
+  t("fallbackHowToApply")
+ );
+ addDetailSection(content,t("status"),t(st==="Active"?"active":st==="Not Active"?"inactive":"unknown"));
 
- const verified=firstValue(s,["lastVerified","last_verified"]);
+ const verified=firstValue(s,["lastVerified","last_verified","lastChecked"]);
  if(verified){
   addDetailSection(content,t("verified"),verified);
  }
@@ -596,13 +769,11 @@ function showSchemeDetails(s){
  const links=$("detailLinks");
  links.replaceChildren();
 
+ const detailsUrl=firstValue(s,["officialUrl","official_url","url"]);
  const applyUrl=firstValue(s,[
   "applyUrl","apply_url","officialApplyUrl","official_apply_url",
   "applicationUrl","application_url"
- ]);
- const detailsUrl=firstValue(s,[
-  "officialUrl","official_url","url"
- ]);
+ ]) || detailsUrl;
 
  addLink(links,applyUrl,t("apply"),true);
  addLink(links,detailsUrl,t("official"));
